@@ -17,7 +17,8 @@ class EpisodeController extends Controller
     public function index()
     {
         $list_episode = Episode::with('movie')->orderBy('movie_id','DESC')->get();
-        return view('admincp.episode.index',compact('list_episode'));
+        $list_movie = Movie::with('episodes')->get();
+        return view('admincp.episode.index',compact('list_episode','list_movie'));
     }
 
     /**
@@ -112,17 +113,18 @@ class EpisodeController extends Controller
     public function select_movie(){
         $id = $_GET['id'];
         $movie = Movie::find($id);
-        $output='<option>---Chọn tập phim---</option>';
-        if($movie->thuocphim=='phimbo'){
-            for($i=1;$i<=$movie->sotap;$i++)
-            {
-                $output.='<option value="'.$i.'">'.$i.'</option>';
-            }
-        }else{
-            $output.='<option value="HD">HD</option>
-                    <option value="FullHD">FullHD</option>';
-        }
-        echo $output;
+        $output = '<option value="">---Chọn tập phim---</option>';  // Đảm bảo giá trị option đầu tiên là ""
         
+        if($movie->thuocphim == 'phimbo'){
+            for ($i = 1; $i <= $movie->sotap; $i++) {
+                $output .= '<option value="' . $i . '">' . $i . '</option>';
+            }
+        } else {
+            $output .= '<option value="HD">HD</option>
+                        <option value="FullHD">FullHD</option>';
+        }
+        
+        echo $output;
     }
+    
 }

@@ -88,9 +88,31 @@ header .navbar ul li:last-child { margin-right: 0; }
 #home-slider h1.slider-text { font-size: 80px; margin: 15px 0; }
 #home-slider p { margin: 20px 0; width: 600px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;}
 #home-slider .slick-bg { padding: 100px 0 50px;width:100%; background-size: cover;background-position: center center; background-repeat: no-repeat; height: 100vh; position: relative; z-index: 1;}
-#home-slider .slick-bg.s-bg-1 { background-image: url(../images/slider/slider1.jpg); }
-#home-slider .slick-bg.s-bg-2 { background-image: url(../images/slider/slider2.jpg); }
-#home-slider .slick-bg.s-bg-3 { background-image: url(../images/slider/slider3.jpg); }
+
+#home-slider {
+  visibility: hidden; /* Ẩn slider trước khi init */
+  transition: opacity 0.8s ease-in-out;
+}
+
+#home-slider .slick-slide {
+  transition: transform 0.8s ease-in-out; /* Thêm chuyển động mượt mà cho từng slide */
+}
+
+#home-slider .slick-active {
+  transform: scale(1); /* Trạng thái bình thường */
+}
+
+#home-slider .slick-slide:not(.slick-active) {
+  transform: scale(0.95); /* Hiệu ứng thu nhỏ các slide không hiển thị */
+  opacity: 0.5;
+}
+
+
+
+
+
+
+
 .trailor-video { position: absolute; bottom: 0; right: 0; z-index: 999;text-align: center; }
 
 
@@ -113,7 +135,7 @@ header .navbar ul li:last-child { margin-right: 0; }
 /*---------------------------------------------------------------------
                       Pages Content
 -----------------------------------------------------------------------*/
-.main-content { padding-top: 40px; }
+.main-content { padding-top: 80px; }
 .block-space { padding: 40px 0; }
 .s-margin { margin-top: 40px; }
 .iq-main-header { margin-bottom: 20px; }
@@ -247,7 +269,13 @@ li.slide-item .block-description .parallax-ratting span { font-size: 14px; }
 .text-detail .trending-year { position: relative; padding-left: 30px; }
 .text-detail .trending-year:before { content: ""; height: 6px; width: 6px; background: var(--iq-white); position: absolute; top: 50%; transform: translateY(-50%); left: 13px; border-radius: 50%; }
 .overview-tab:before, .slick-bg:before { content: ''; position: absolute; top: 0; left: 0; width: 90%; height: 100%; background: linear-gradient(90deg, rgba(20, 20, 20, 1) 0%, rgba(36, 36, 36, 1) 35%, rgba(83, 100, 141, 0) 100%); z-index: 1; }
-.slick-bg:before { background: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(20, 20, 20, 1) 35%, rgba(83, 100, 141, 0) 100%); width: 100%; z-index: -1; }
+.slick-bg:before {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(20, 20, 20, 0.7) 40%, rgba(83, 100, 141, 0) 100%);
+  width: 100%;
+  z-index: -1;
+}
+
+
 .overlay-tab:before { content: ''; position: absolute; top: 0; left: 0; right: 0; width: 100%; height: 100%; background: rgba(36, 36, 36, 0.8); z-index: 1; }
 .trending-info { position: relative; z-index: 99; }
 .trending-info .trending-dec { margin-bottom: 30px; width: 35%; }
@@ -1245,4 +1273,8 @@ header .navbar ul li .sub-menu li:hover>a::before {
     opacity: 1;
     transform: translate3d(0, 0, 0);
     transition: all 0.5s ease-in-out;
+}
+.fb-comments-container {
+  
+  background-color: #f0f0f0; /* Nền tối để chữ trắng nổi bật */
 }

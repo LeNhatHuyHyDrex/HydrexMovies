@@ -114,6 +114,10 @@ class CategoryController extends Controller
             $category->save();
         }
     }
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
 
     
 }

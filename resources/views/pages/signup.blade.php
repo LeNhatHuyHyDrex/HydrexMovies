@@ -51,45 +51,17 @@
                                  <input type="email" name="customer_email" class="form-control mb-0" id="exampleInputEmail3" placeholder="Enter email" autocomplete="off" required>
                               </div>
                            </div>
-                           {{-- <div class="col-md-6">
-                              <div class="form-group">
-                                 <label>First Name</label>
-                                 <input type="text" name="customer_name" class="form-control mb-0" id="exampleInputEmail2" placeholder="First Name" autocomplete="off" required>
-                              </div>
-                           </div>
-                           <div class="col-md-6">
-                              <div class="form-group">  
-                                 <label>Last Name</label>                               
-                                 <input type="email" name="customer_name" class="form-control mb-0" id="exampleInputEmail3" placeholder="Last Name" autocomplete="off" required>
-                              </div>
-                           </div> --}}
+
                            <div class="col-md-6">
                               <div class="form-group">   
                                  <label>Password</label>                              
                                  <input type="password" name="customer_password" class="form-control mb-0" id="exampleInputPassword2" placeholder="Password" required>
                               </div>
                            </div>
-                           {{-- <div class="col-md-6">
-                              <div class="form-group"> 
-                                 <label>Repeat Password</label>                                
-                                 <input type="password" name="customer_password" class="form-control mb-0" id="exampleInputPassword2" placeholder="Password" required>
-                              </div>
-                           </div> --}}
+  
                            
                         </div>
-                        {{-- <div class="custom-control custom-radio mt-2">
-                           <input type="radio" id="customRadio1" name="customRadio" class="custom-control-input">
-                           <label class="custom-control-label" for="customRadio1">Premium-$39 / 3 Months
-                              with a 5 day free trial</label>
-                         </div>
-                         <div class="custom-control custom-radio mt-2">
-                           <input type="radio" id="customRadio2" name="customRadio" class="custom-control-input">
-                           <label class="custom-control-label" for="customRadio2"> Basic- $19 / 1 Month</label>
-                         </div>
-                         <div class="custom-control custom-radio mt-2">
-                           <input type="radio" id="customRadio3" name="customRadio" class="custom-control-input">
-                           <label class="custom-control-label" for="customRadio3">Free-Free</label>
-                         </div> --}}
+
                       
                         <button type="submit" class="btn btn-hover my-2">Sign Up</button>
                                                             

@@ -129,6 +129,12 @@ Index Of Script
 		/*---------------------------------------------------------------------
 			Slick Slider
 		----------------------------------------------------------------------- */
+		$('#home-slider').on('init', function (event, slick) {
+			// Hiển thị slider sau khi đã sẵn sàng
+			$('#home-slider').css('visibility', 'visible').hide().fadeIn(800);
+		});
+		
+		// Gọi plugin và animation
 		$('#home-slider').slick({
 			autoplay: false,
 			speed: 800,
@@ -147,6 +153,11 @@ Index Of Script
 				}
 			]
 		}).slickAnimation();
+		
+		
+
+
+
 		$('.slick-nav').on('click touch', function (e) {
 
 			e.preventDefault();

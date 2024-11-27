@@ -15,4 +15,7 @@ class CustomerBalance extends Model
         'date_created',
         'customer_id'
     ];
+    public function customer(){
+        return $this->belongsTo(Customers::class, 'customer_id');
+    }
 }

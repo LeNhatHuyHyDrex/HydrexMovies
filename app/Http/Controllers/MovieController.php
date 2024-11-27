@@ -10,11 +10,17 @@ use App\Models\Country;
 use App\Models\Episode;
 use App\Models\Movie_Genre;
 use App\Models\CustomerPackage;
+use App\Models\Favorite;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\File;
 
 class MovieController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -88,6 +94,7 @@ class MovieController extends Controller
 
         $movie->name_eng = $data['name_eng'];
         $movie->phim_hot = $data['phim_hot'];
+        $movie->movie_recommend = $data['movie_recommend'];
         $movie->slug = $data['slug'];
         $movie->description = $data['description'];
         $movie->status = $data['status'];
@@ -127,8 +134,10 @@ class MovieController extends Controller
      */
     public function show($id)
     {
-        //
+        dd($id); // Debug xem giá trị của $id
+        return view('movie.show', compact('id'));
     }
+    
 
     /**
      * Show the form for editing the specified resource.
@@ -165,7 +174,7 @@ class MovieController extends Controller
         $movie->trailer = $data['trailer'];
         $movie->sotap = $data['sotap'];
         $movie->package_id = $data['package_id'];
-
+        $movie->movie_recommend = $data['movie_recommend'];
         $movie->tags = $data['tags'];
         $movie->thoiluong = $data['thoiluong'];
         $movie->resolution = $data['resolution'];
@@ -217,21 +226,40 @@ class MovieController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
-    {
-        $movie = Movie::find($id);
+public function destroy($id)
+{
+    // Lấy bộ phim và kiểm tra sự tồn tại
+    $movie = Movie::findOrFail($id);  // Dùng findOrFail để chắc chắn bộ phim tồn tại
 
-        // xoa anh
-        if(file_exists('uploads/movie/'.$movie->image)){
-            unlink('uploads/movie/'.$movie->image);
-        }
-        // xoa the loai 
-        Movie_Genre::whereIn('movie_id',[$movie->id])->delete(); 
-        
-        // xóa tập phim
-        Episode::whereIn('movie_id',[$movie->id])->delete(); 
-        $movie->delete();  
-        return redirect()->back();
-        
+    // Xóa ảnh nếu có
+    if (file_exists('uploads/movie/'.$movie->image)) {
+        unlink('uploads/movie/'.$movie->image);  // Xóa ảnh
     }
+
+    // Xóa các thể loại liên quan đến bộ phim
+    Movie_Genre::where('movie_id', $movie->id)->delete(); 
+
+    // Xóa tất cả các tập phim liên quan đến bộ phim
+    $movie->episodes()->delete();  // Hoặc dùng Episode::where('movie_id', $movie->id)->delete();
+
+    // Cuối cùng, xóa bộ phim
+    $movie->delete();  
+
+    // Trả về trang trước đó hoặc redirect đến trang danh sách bộ phim
+    return redirect()->back();
+}
+
+    public function watchTrailer($slug) {
+        $movie = Movie::where('slug', $slug)->first();
+        $category = Category::all(); 
+        $genre = Genre::all();
+        $country = Country::all();
+        if (!$movie) {
+            abort(404);
+        }
+
+        return view('pages.watch_trailer', compact('movie','category','genre','country'));
+    }
+   
+
 }

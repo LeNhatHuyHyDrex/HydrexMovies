@@ -4,19 +4,21 @@
     <div class="container-fluid">
         <div class="row justify-content-center">
             <div class="col-md-12">
-                <p></p>
-                <a href="{{ route('movie.create') }}" class="btn btn-primary">Thêm phim</a>
-                <p></p>
+                {{-- <p></p>
+                <a href="{{ route('movie.create') }}" class="btn btn-primary"  id="button-admin-phim">Thêm phim</a>
+                <p></p> --}}
+                
                 <table class="table table-responsive" id="tablephim">
                     <thead>
                         <tr>
                             <th scope="col">#</th>
                             <th scope="col">Title</th>
                             <th scope="col">Thuộc gói phim</th>
-                            <th scope="col">Tags</th>
+                            {{-- <th scope="col">Tags</th> --}}
                             <th scope="col">Thời lượng phim</th> 
                             <th scope="col">Image</th>
                             <th scope="col">Hot</th>
+                            <th scope="col">Recommend</th>
                             <th scope="col">Resolution</th>
                             <th scope="col">Sub</th>
                             {{-- <th scope="col">Description</th> --}}
@@ -44,11 +46,18 @@
                                 <th scope="row">{{ $key }}</th>
                                 <td>{{ $cate->title }}</td>
                                 <td>{{ $cate->customer_package->title }}</td>
-                                <td>{{ $cate->tags }}</td>
+                                {{-- <td>{{ $cate->tags }}</td> --}}
                                 <td>{{ $cate->thoiluong }}</td>
-                                <td><img width="60%" src="{{asset('uploads/movie/'.$cate->image)}}"></td>
+                                <td><img width="100%" src="{{asset('uploads/movie/'.$cate->image)}}"></td>
                                 <td>
                                     @if ($cate->phim_hot == 0)
+                                        Không
+                                    @else
+                                        Có
+                                    @endif
+                                </td>
+                                <td>
+                                    @if ($cate->movie_recommend == 0)
                                         Không
                                     @else
                                         Có

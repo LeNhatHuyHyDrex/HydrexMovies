@@ -45,6 +45,8 @@ html {
   -ms-text-size-adjust: 100%;
   -ms-overflow-style: scrollbar;
   -webkit-tap-highlight-color: transparent;
+  
+  
 }
 
 @-ms-viewport {
@@ -64,6 +66,7 @@ body {
   color: #212529;
   text-align: left;
   background-color: #fff;
+  
 }
 
 [tabindex="-1"]:focus {
@@ -5119,15 +5122,162 @@ input[type=button].btn-block,input[type=reset].btn-block,input[type=submit].btn-
   color: #212529;
   background-color: #e9ecef;
 }
-
-.list-group-item {
+/* 1. Đảm bảo rằng .search-box là container có position: relative */
+.search-box {
   position: relative;
-  display: block;
-  padding: .75rem 1.25rem;
-  margin-bottom: -1px;
-  background-color: #fff;
-  border: 1px solid rgba(0,0,0,.125);
+  width: 100%; /* Lấp đầy chiều rộng của container */
+  border-radius: 10px 10px 10px 10px;
 }
+
+/* 2. CSS cho <ul> kết quả tìm kiếm */
+#result_pc,
+#result_mb {
+  width: 100%;
+  max-height: 400px; /* Điều chỉnh chiều cao tối đa theo nhu cầu */
+  overflow-y: auto;  /* Thêm thanh cuộn dọc khi danh sách dài */
+  overflow-x: hidden; /* Bỏ thanh cuộn ngang */
+  position: absolute; /* Đặt vị trí tuyệt đối để nằm dưới input */
+  top: 100%;          /* Đặt ngay dưới input */
+  left: 0;            /* Căn lề trái */
+  right: 0;           /* Căn lề phải */
+  z-index: 1000;      /* Đảm bảo <ul> nằm trên các phần tử khác như header */
+  background-color: rgba(255, 255, 255, 0.6); /* Nền trắng có độ trong suốt */
+  border: 1px solid rgba(0,0,0,0.125); /* Viền giống như list-group-item */
+  border-top: none;   /* Bỏ viền trên để kết nối với input */
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.8); /* Thêm bóng để nổi bật */
+  border-radius: 10px 10px 10px 10px; /* Bo tròn góc dưới */
+  display: none;      /* Ẩn mặc định */
+  box-sizing: border-box; /* Bao gồm padding và border trong kích thước */
+  
+  
+}
+
+/* 3. Hiển thị <ul> khi có kết quả tìm kiếm */
+#result_pc.show,
+#result_mb.show {
+  
+  display: block;
+}
+
+/* 4. CSS cho từng .list-group-item */
+.list-group-item {
+  padding: 0; /* Loại bỏ padding mặc định để table lấp đầy */
+  background-color: rgba(255, 255, 255, 0.6); /* Nền trắng có độ trong suốt */
+  border: none; /* Loại bỏ viền mặc định của li */
+  border-bottom: 1px solid #000; /* Thêm dòng phân cách màu đen */
+  width: 100%;
+}
+
+/* 4.1 Loại bỏ dòng phân cách sau mục cuối cùng */
+.list-group-item:last-child {
+  border-bottom: none;
+}
+
+/* 5. CSS cho bảng tìm kiếm */
+.search-table {
+  width: 100%;
+  table-layout: fixed; /* Đặt bảng có layout cố định để tránh tràn */
+  border-collapse: collapse; /* Loại bỏ khoảng cách giữa các cell */
+}
+
+/* 6. CSS cho cột hình ảnh */
+.search-table .movie-image {
+  width: 160px; /* Chiều rộng cố định cho cột hình ảnh */
+  padding: 10px; /* Padding bên trong cột */
+  vertical-align: middle; /* Căn chỉnh hình ảnh ở giữa ô */
+}
+
+.search-table .movie-image img {
+  width: 100%;        /* Đảm bảo hình ảnh lấp đầy cột */
+  height: 90px;       /* Chiều cao cố định theo tỷ lệ 16:9 */
+  object-fit: cover;  /* Phủ đầy không gian mà không bị méo */
+  border-radius: 8px; /* Bo tròn góc hình ảnh */
+  display: block;     /* Loại bỏ khoảng trắng dưới hình ảnh */
+}
+
+/* 7. CSS cho cột tiêu đề phim */
+.search-table .movie-title {
+  padding: 10px; /* Padding bên trong cột */
+  vertical-align: middle; /* Căn chỉnh tiêu đề ở giữa ô */
+  overflow: hidden;    /* Ẩn phần văn bản vượt quá */
+  word-wrap: break-word; /* Cho phép ngắt từ khi cần */
+  word-break: break-word;
+  font-size: 16px;     /* Kích thước chữ */
+  line-height: 1.5;    /* Độ cao dòng */
+  color: #000;         /* Màu chữ đen */
+  background-color: transparent; /* Không có nền cho tiêu đề */
+}
+
+/* 8. CSS cho hiệu ứng hover */
+.list-group-item:hover {
+  background-color: rgba(240, 240, 240, 0.8); /* Màu nền khi hover có độ trong suốt */
+  cursor: pointer; /* Thay đổi con trỏ khi hover */
+}
+
+/* 9. Responsive cho hình ảnh tìm kiếm */
+@media (max-width: 768px) {
+  /* Điều chỉnh chiều rộng cột hình ảnh */
+  .search-table .movie-image {
+      width: 120px; /* Giảm kích thước trên màn hình nhỏ */
+      padding: 8px; /* Giảm padding */
+  }
+  
+  /* Điều chỉnh kích thước chữ trên màn hình nhỏ */
+  .search-table .movie-title {
+      font-size: 14px;
+  }
+}
+
+/* 10. Tùy chỉnh thanh cuộn dọc */
+#result_pc::-webkit-scrollbar,
+#result_mb::-webkit-scrollbar {
+  width: 3px; /* Làm mỏng thanh cuộn */
+}
+
+#result_pc::-webkit-scrollbar-track,
+#result_mb::-webkit-scrollbar-track {
+  background: #333; /* Nền của thanh cuộn màu xám đen */
+  border-radius: 4px;
+}
+
+#result_pc::-webkit-scrollbar-thumb,
+#result_mb::-webkit-scrollbar-thumb {
+  background-color: red; /* Thanh cuộn màu đỏ */
+  border-radius: 4px;
+  border: 2px solid #333; /* Tạo khoảng cách để thanh cuộn không dính vào track */
+}
+
+/* Firefox */
+#result_pc,
+#result_mb {
+  
+  scrollbar-width: thin; /* Làm mỏng thanh cuộn */
+  scrollbar-color: rgba(255, 0, 0, 0.8) #333; /* Thanh cuộn màu đỏ, track màu xám đen */
+}
+/* Tùy chỉnh thanh cuộn cho toàn bộ trang web */
+
+/* WebKit Browsers (Chrome, Safari, Edge Chromium) */
+html::-webkit-scrollbar {
+  width: 8px; /* Làm mỏng thanh cuộn */
+}
+
+html::-webkit-scrollbar-track {
+  background: #333; /* Nền thanh cuộn màu xám đen */
+  border-radius: 4px; /* Bo tròn góc của track */
+}
+
+html::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 0, 0, 0.8); /* Thanh cuộn màu đỏ trong suốt */
+  border-radius: 4px; /* Bo tròn góc của thanh cuộn */
+  border: 2px solid #333; /* Tạo khoảng cách để thanh cuộn không dính vào track */
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin; /* Làm mỏng thanh cuộn */
+  scrollbar-color: rgba(255, 0, 0, 0.8) #333; /* Thanh cuộn màu đỏ trong suốt, track màu xám đen */
+}
+
 
 .list-group-item:first-child {
   border-top-left-radius: .25rem;

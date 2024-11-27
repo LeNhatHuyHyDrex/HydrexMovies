@@ -9,12 +9,22 @@ use App\Models\CustomerBalance;
 
 class CustomerController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
     public function edit_customer($id){
+        $customerId = session('customer_id');  // Kiểm tra customer_id trong session
+        if (!$customerId) {
+            return redirect()->route('customer-login')->with('error', 'Bạn cần phải đăng nhập.');
+        }
+    
         $customers = Customers::with('customer_balance')->find($id);
         return view('admincp.customer.edit',compact('customers'));
     }

@@ -1131,6 +1131,7 @@
 .ri-notification-line:before { content: "\ee3d"; }
 .ri-notification-off-fill:before { content: "\ee3e"; }
 .ri-notification-off-line:before { content: "\ee3f"; }
+
 .ri-numbers-fill:before { content: "\ee40"; }
 .ri-numbers-line:before { content: "\ee41"; }
 .ri-oil-fill:before { content: "\ee42"; }

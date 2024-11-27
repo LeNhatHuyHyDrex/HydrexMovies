@@ -23,4 +23,11 @@ class Customers extends Model
     public function customer_balance(){
         return $this->hasOne(CustomerBalance::class,'customer_id');
     }
+  // Trong model User hoặc Customers (tùy vào tên model bạn đang sử dụng)
+public function favorites()
+{
+    return $this->belongsToMany(Movie::class, 'favorites', 'customer_id', 'movie_id');
 }
+
+}
+

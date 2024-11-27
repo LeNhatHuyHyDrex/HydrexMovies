@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Episode;
 
 class Movie extends Model
 {
@@ -28,6 +29,10 @@ class Movie extends Model
     public function customer_package()
     {
         return $this->belongsTo(CustomerPackage::class,'package_id');
+    }
+    public function episodes()
+    {
+        return $this->hasMany(Episode::class);
     }
     
 }

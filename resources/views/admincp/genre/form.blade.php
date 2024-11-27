@@ -4,7 +4,7 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-12">
-                <div class="card">
+                <div class="card"  id="form-input">
                     <div class="card-header">Quản lý thể loại</div>
 
                     <div class="card-body">
@@ -34,7 +34,7 @@
                             {!! Form::text('slug', isset($genre) ? $genre->slug : '', [
                                 'class' => 'form-control',
                                 'placeholder' => 'Nhập vào dữ liệu...',
-                                'id' => 'convert_slug',
+                                'id' => 'convert_slug', 'required' => 'required'
                             ]) !!}
                         </div>
                         <div class="form-group">
@@ -43,18 +43,18 @@
                                 'style' => 'resize:none',
                                 'class' => 'form-control',
                                 'placeholder' => 'Nhập vào dữ liệu...',
-                                'id' => 'description',
+                                'id' => 'description', 'required' => 'required'
                             ]) !!}
                         </div>
                         <div class="form-group">
                             {!! Form::label('active', 'Active', []) !!}
-                            {!! Form::select('status', ['1' => 'Hiển thị', '0' => 'Không'], isset($genre) ? $genre->status : '', ['class' => 'form-control']) !!}
+                            {!! Form::select('status', ['1' => 'Hiển thị', '0' => 'Không'], isset($genre) ? $genre->status : '', ['class' => 'form-control','id' => 'slug']) !!}
                         </div>
 
                         @if(!isset($genre))
-                            {!! Form::submit('Thêm dữ liệu', ['class' => 'btn btn-success']) !!}
+                            {!! Form::submit('Thêm dữ liệu', ['class' => 'btn btn-success','id' => 'submit-button', 'disabled' => 'disabled']) !!}
                         @else
-                            {!! Form::submit('Cập nhật', ['class' => 'btn btn-success']) !!}
+                            {!! Form::submit('Cập nhật', ['class' => 'btn btn-success','id' => 'submit-button', 'disabled' => 'disabled']) !!}
                         @endif
 
 

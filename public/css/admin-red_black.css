@@ -1,0 +1,324 @@
+
+/* CSS cho navbar */
+.navbar {
+    background: linear-gradient(to right, rgb(104, 0, 0), black); /* Gradient từ đỏ sang đen */
+    color: white; /* Màu chữ */
+    border-bottom: none; /* Loại bỏ viền dưới nếu có */
+    box-shadow: 0px 4px 10px rgba(235, 229, 229, 0.5); 
+}
+
+/* Thay đổi màu chữ cho các liên kết trong navbar */
+.navbar .navbar-brand, 
+.navbar .nav-link, 
+.navbar .dropdown-item {
+    color: white !important; /* Đặt màu chữ là trắng */
+}
+
+/* Hover hiệu ứng cho liên kết */
+.navbar .nav-link:hover, 
+.navbar .dropdown-item:hover {
+    color: yellow !important; /* Đổi màu khi hover */
+}
+
+/* Màu nền cho dropdown menu */
+.navbar .dropdown-menu {
+    background: rgba(0, 0, 0, 0.8); /* Màu đen với độ trong suốt */
+    border: none; /* Loại bỏ viền */
+}
+
+/* Màu chữ cho dropdown menu */
+.navbar .dropdown-menu .dropdown-item {
+    color: white !important;
+}
+
+/* Hover hiệu ứng cho dropdown menu */
+.navbar .dropdown-menu .dropdown-item:hover {
+    background: rgb(143, 0, 0); /* Nền đỏ khi hover */
+    color: black !important; /* Chữ đen khi hover */
+}
+
+.navbar-custom {
+    background: linear-gradient(to left, rgba(90, 0, 0, 0.8), rgba(0, 0, 0, 0.8)); /* Gradient nền của thanh navbar */
+    border-radius: 10px; /* Bo góc cho thanh navbar */
+    padding: 10px; /* Tạo khoảng cách xung quanh */
+    box-shadow: 0px 3px 9px rgba(255, 255, 255, 0.5); 
+    margin-bottom: 15px; 
+}
+
+.navbar-custom .navbar-brand, 
+.navbar-custom .nav-link {
+    color: white; /* Đổi màu chữ trong navbar thành trắng */
+}
+
+.navbar-custom .navbar-toggler-icon {
+    background-color: white; /* Đổi màu của biểu tượng hamburger (nếu có) */
+}
+
+.navbar-custom .navbar-nav .nav-item .nav-link {
+    padding: 10px 15px; /* Tăng khoảng cách cho các mục menu */
+    font-size: 16px; /* Thay đổi kích thước chữ */
+}
+
+.navbar-custom .navbar-nav .nav-item .nav-link:hover {
+    background-color: rgba(114, 16, 0, 0.6); /* Thêm hiệu ứng hover cho các mục menu */
+    border-radius: 10px; /* Bo góc các mục menu khi hover */
+}
+/* Nền toàn trang với gradient từ đỏ sang đen */
+body {
+    background: linear-gradient(to right, rgb(72, 0, 0), rgb(14, 13, 13)); /* Gradient từ đỏ sang đen */
+    min-height: 100vh; /* Đảm bảo nền bao phủ toàn bộ chiều cao */
+    margin: 0; /* Loại bỏ khoảng cách mặc định */
+    padding: 0; /* Loại bỏ padding mặc định */
+    overflow-x: hidden; /* Loại bỏ cuộn ngang nếu có */
+}
+
+#button-admin {
+    font-size: 16px;
+    padding: 10px 30px;
+    width: auto;
+    min-width: 120px;
+    background: linear-gradient(to right, rgba(255, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+    border: none;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#button-admin:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(174, 255, 0, 0.583);
+}
+
+#button-admin:focus {
+    outline: none; /* Loại bỏ viền focus mặc định */
+}
+#button-admin-phim{
+    
+    font-size: 16px;
+    padding: 10px 30px;
+    width: auto;
+    min-width: 120px;
+    background: linear-gradient(to left, rgba(135, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+    border: none;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0px 2px 8px rgba(255, 255, 255, 0.426);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 10px;
+}
+#form-input{
+    color: white;
+    font-size:  18px;
+    box-shadow: 0px 4px 10px rgba(249, 249, 249, 0.2);
+    margin-bottom: 15px;
+    border-radius: 10px;
+    background: linear-gradient(to right, rgba(77, 0, 0, 0.8), rgba(0, 0, 0, 0.8));
+}
+/* CSS cho trường nhập liệu có id="slug" */
+#slug,#slug_sotap,#convert_slug, #description, #show_movie, #password, #email,#slug_tenimg{
+    font-size: 16px; /* Kích thước chữ */
+    padding: 8px 20px; /* Khoảng cách bên trong */
+    width: 100%; /* Chiều rộng 100% của phần tử cha (form) */
+    max-width: calc(100% - 5px); /* Đảm bảo chiều rộng không quá 100% và chừa khoảng cách nhỏ hai bên */
+    background: linear-gradient(to left, rgb(129, 0, 0), rgba(0, 0, 0, 0.87)); /* Gradient nền */
+    border: 3px solid rgba(255, 232, 232, 0.65); /* Màu viền nhẹ */
+    border-radius: 10px; /* Bo góc */
+    color: rgb(255, 255, 255); /* Màu chữ trắng */
+    cursor: pointer; /* Con trỏ chuột dạng pointer */
+    text-align: left; /* Căn lề trái cho văn bản và con trỏ */
+    box-shadow:inset 0px 4px 10px rgba(255, 255, 255, 0.2); /* Bóng đổ */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Hiệu ứng chuyển động */
+    margin-left: auto; /* Căn giữa sang trái */
+    margin-right: auto; /* Căn giữa sang phải */
+    display: block; /* Đảm bảo input là block-level */
+    margin-bottom: 10px; /* Khoảng cách dưới */
+}
+
+/* Thêm hiệu ứng khi focus vào trường nhập liệu */
+#slug:focus,#convert_slug:focus, #description:focus,#show_movie:focus,#password:focus, #email:focus,#slug_sotap:focus,#slug_tenimg:focus {
+    border-color: #d5f758; /* Màu viền khi focus */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Hiệu ứng bóng đổ khi focus */
+    outline: none; /* Loại bỏ viền focus mặc định */
+}
+
+/* Thêm hiệu ứng khi hover vào trường nhập liệu */
+
+/* Đảm bảo rằng placeholder có màu trắng */
+#slug::placeholder, #convert_slug::placeholder, #description::placeholder,#show_movie::placeholder,#slug_sotap::placeholder,#slug_tenimg::placeholder{
+    color: rgb(255, 255, 255); /* Màu trắng cho placeholder */
+    text-align: left; /* Căn lề trái cho placeholder */
+    line-height: 1.5; /* Điều chỉnh chiều cao dòng để căn giữa theo chiều dọc */
+}
+/* Tùy chỉnh màu nền và màu chữ của các mục lựa chọn trong dropdown */
+#slug,#show_movie option{
+    background-color: rgb(95, 0, 0); /* Nền nhẹ cho các mục trong dropdown */
+    color: rgb(245, 245, 245); /* Màu chữ trắng */
+    padding: 8px 20px; /* Khoảng cách bên trong */
+    font-size: 16px; /* Kích thước chữ */
+    border-radius: 10px; /* Bo góc */
+}
+
+/* Khi hover vào các mục lựa chọn trong dropdown */
+#slug option:hover {
+    background-color: rgba(194, 178, 0, 0.723) !important; /* Nền khi hover vào mục trong dropdown */
+    color: white; /* Màu chữ khi hover */
+}
+
+/* Thêm hiệu ứng khi focus vào mục lựa chọn */
+#slug option:focus {
+    background-color: rgba(148, 178, 0, 0.7) !important; /* Nền khi mục được focus */
+    color: rgb(255, 255, 255); /* Màu chữ khi focus */
+}
+
+/* Đặt bảng nằm gọn trong container */
+#table-phim, #tablephim, #table-phim.dataTable, #tablephim.dataTable {
+    font-size: 16px;
+    width: 100%; /* Lấp đầy container cha */
+    max-width: 100%; /* Không vượt quá chiều ngang container */
+    background: linear-gradient(to left, rgb(114, 0, 0), rgb(9, 9, 10)); /* Gradient nền */
+    border: 3px solid rgba(255, 232, 232, 0.65); /* Viền bảng */
+    border-radius: 10px; /* Bo góc bảng */
+    color: rgb(255, 255, 255); /* Màu chữ */
+    cursor: pointer; /* Con trỏ */
+    text-align: left; /* Căn lề trái nội dung */
+    border-collapse: collapse; /* Loại bỏ khoảng cách viền */
+    overflow-x: auto; /* Bật cuộn ngang nếu bảng lớn hơn container */
+    display: block; /* Đảm bảo cuộn ngang hoạt động */
+}
+
+/* Đảm bảo bảng cuộn ngang khi nội dung quá lớn */
+#table-phim, #tablephim {
+    overflow-x: auto; /* Hiển thị thanh cuộn ngang nếu cần */
+    white-space: nowrap; /* Không cho xuống dòng trong bảng */
+}
+
+/* Tiêu đề bảng (th) */
+#table-phim th, #tablephim th, 
+#table-phim.dataTable th, #tablephim.dataTable th {
+    border: 2px solid rgb(255, 136, 136); /* Viền tiêu đề */
+    padding: 10px; /* Khoảng cách bên trong */
+    background-color: rgba(246, 12, 12, 0.1); /* Nền tiêu đề */
+    color: rgb(232, 232, 232); /* Màu chữ */
+    font-weight: bold; /* Chữ in đậm */
+    text-align: center; /* Căn giữa nội dung */
+    white-space: nowrap; /* Không cho nội dung xuống dòng (các cột mặc định) */
+}
+
+/* Dữ liệu bảng (td) */
+#table-phim td, #tablephim td, 
+#table-phim.dataTable td, #tablephim.dataTable td {
+    border: 2px solid rgb(255, 136, 136); /* Viền các ô */
+    padding: 10px; /* Khoảng cách bên trong */
+    text-align: center; /* Căn giữa nội dung */
+    white-space: nowrap; /* Không cho nội dung xuống dòng (các cột mặc định) */
+}
+
+/* Cho phép cột "Title" và "Genre" xuống dòng */
+#table-phim td:nth-child(2), #tablephim td:nth-child(2), 
+#table-phim td:nth-child(13), #tablephim td:nth-child(13) {
+    white-space: normal; /* Cho phép xuống dòng */
+    text-align: left; /* Căn trái nội dung cho dễ đọc */
+    word-wrap: break-word; /* Tự động xuống dòng khi quá dài */
+}
+
+/* Hiệu ứng hover */
+#table-phim tr:hover td, #tablephim tr:hover td,
+#table-phim.dataTable tr:hover td, #tablephim.dataTable tr:hover td {
+    background-color: rgba(246, 12, 12, 0.2); /* Màu nền khi hover */
+}
+
+/* Dòng chẵn */
+#table-phim tr:nth-child(even), #tablephim tr:nth-child(even),
+#table-phim.dataTable tr:nth-child(even), #tablephim.dataTable tr:nth-child(even) {
+    background-color: rgba(246, 12, 12, 0.05); /* Nền dòng chẵn */
+}
+
+/* Dòng lẻ */
+#table-phim tr:nth-child(odd), #tablephim tr:nth-child(odd),
+#table-phim.dataTable tr:nth-child(odd), #tablephim.dataTable tr:nth-child(odd) {
+    background-color: rgba(245, 48, 48, 0.15); /* Nền dòng lẻ */
+}
+
+
+/* Đổi màu chữ của label "Show entries" và "Search" */
+.dataTables_length label, 
+.dataTables_filter label {
+    color: white !important; /* Đổi màu chữ thành trắng */
+}
+
+/* Đổi màu chữ của nút "Previous" và "Next" */
+.paginate_button {
+    color: rgb(255, 255, 255) !important; /* Đổi màu chữ thành trắng */
+}
+
+/* Đổi màu chữ của số trang hiện tại */
+.paginate_button.current {
+    background-color: #f57373 !important; /* Nền đỏ cho nút hiện tại */
+    color: white !important; /* Chữ trắng */
+    border: none; /* Loại bỏ viền */
+}
+
+/* Đổi màu chữ của số trang không được chọn */
+.paginate_button:not(.current):hover {
+    background-color: #dd0000 !important; /* Nền tối hơn khi hover */
+    color: white !important; /* Chữ trắng khi hover */
+}
+
+/* Đổi màu chữ cho thông tin bảng (ví dụ: "Showing 1 to 10 of 50 entries") */
+.dataTables_info {
+    color: white !important; /* Đổi màu chữ thành trắng */
+}
+
+/* Đổi màu chữ cho dropdown "Show entries" */
+.dataTables_length select {
+    background-color: #f5e1e1; /* Nền tối */
+    color: white; /* Chữ trắng */
+    border: 1px solid #f7f7f7; /* Viền tối */
+}
+
+/* Đổi màu chữ cho ô tìm kiếm */
+.dataTables_filter input {
+    background-color: #830000; /* Nền tối */
+    color: white; /* Chữ trắng */
+    border: 1px solid #510101; /* Viền tối */
+}
+
+/* Đổi màu nút "Previous" và "Next" */
+.paginate_button {
+    color: white !important; /* Màu chữ trắng */
+    background-color: #d81005 !important; /* Nền tối */
+    border: 1px solid #f5f5f5 !important; /* Viền tối */
+    padding: 5px 10px; /* Khoảng cách bên trong */
+    border-radius: 10px !important; /* Bo góc nút */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Hiệu ứng chuyển đổi màu */
+}
+
+/* Hover hiệu ứng cho nút "Previous" và "Next" */
+.paginate_button:hover {
+    background-color: rgb(221, 18, 0) !important; /* Nền đỏ khi hover */
+    color: black !important; /* Chữ đen khi hover */
+}
+
+/* Nút "Previous" và "Next" khi không khả dụng (disabled) */
+.paginate_button.disabled {
+    background-color: #ff9e9e !important; /* Nền xám cho nút bị vô hiệu */
+    color: #fffdfd !important; /* Chữ xám nhạt */
+    border: 1px solid #ffffff !important; /* Viền xám */
+    cursor: not-allowed; /* Con trỏ báo hiệu không thể nhấn */
+}
+
+
+/* Đổi màu chữ của thông tin "Showing x to y of z entries" */
+.dataTables_info {
+    color: white !important; /* Chữ trắng */
+}
+
+
+#link {
+    color: white !important; /* Màu chữ trắng */
+}

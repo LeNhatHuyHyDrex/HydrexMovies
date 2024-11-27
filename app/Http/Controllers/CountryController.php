@@ -7,6 +7,11 @@ use App\Models\Country;
 
 class CountryController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -103,4 +108,5 @@ class CountryController extends Controller
         country::find($id)->delete();
         return redirect()->back();
     }
+    
 }

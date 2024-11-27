@@ -1,49 +1,6 @@
 @extends('layout')
 @section('content')
-<div id="tvshows-slider">
-    <div>
-        <a href="movie-details.html">
-            <div class="shows-img">
-                <img src="{{ asset('images/movie-banner/1.jpg') }}" class="w-100" alt="">
-                <div class="shows-content">
-                    <h4 class="text-white mb-1">Open Dead Shot</h4>
-                    <div class="movie-time d-flex align-items-center">
-                        <div class="badge badge-secondary p-1 mr-2">13+</div>
-                        <span class="text-white">2h 20m</span>
-                    </div>
-                </div>
-            </div>
-        </a>
-    </div>
-    <div>
-        <a href="movie-details.html">
-            <div class="shows-img">
-                <img src="{{ asset('images/movie-banner/2.jpg') }}" class="w-100" alt="">
-                <div class="shows-content">
-                    <h4 class="text-white mb-1">Jumbo Queen</h4>
-                    <div class="movie-time d-flex align-items-center">
-                        <div class="badge badge-secondary p-1 mr-2">9+</div>
-                        <span class="text-white">2h 40m</span>
-                    </div>
-                </div>
-            </div>
-        </a>
-    </div>
-    <div>
-        <a href="movie-details.html">
-            <div class="shows-img">
-                <img src="{{ asset('images/movie-banner/3.jpg') }}" class="w-100" alt="">
-                <div class="shows-content">
-                    <h4 class="text-white mb-1">The Lost Journey</h4>
-                    <div class="movie-time d-flex align-items-center">
-                        <div class="badge badge-secondary p-1 mr-2">20+</div>
-                        <span class="text-white">2h 15m</span>
-                    </div>
-                </div>
-            </div>
-        </a>
-    </div>
-</div>
+
     <!-- MainContent -->
     <div class="main-content">
         <div class="container">
@@ -63,10 +20,43 @@
               <label for="exampleInputPassword1">Password</label>
               <input type="password" name="password" required class="form-control" id="exampleInputPassword1" placeholder="Password">
             </div>
-           
-            <button type="submit" class="btn btn-primary">Register</button>
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Register</button>
+            </div>
+            <div class="form-group">
+                you have an account<a href="{{route('customer-login')}}" class="text-primary ml-2">Login</a>
+            </div>
           </form>
         
         </div> 
+    </div>
+    <div id="tvshows-slider">
+        @foreach ($phimhot as $key => $hot) 
+        <div>
+            <a href="{{ route('movie', ['slug' => $hot->slug]) }}">
+                <div class="shows-img" style=" overflow: hidden; position: relative;">
+                <img src="{{ asset('uploads/movie/' . $hot->image) }}" class="w-100" alt="{{ $hot->title }}" 
+                     style="width: 100%; height: 100%; object-fit: cover; background-position: center;">
+            
+                
+                    <div class="shows-content">
+                        <h4 class="text-white mb-1">{{ $hot->title }}</h4>
+                        <div class="movie-time d-flex align-items-center">
+                            <div class="badge badge-secondary p-1 mr-2">
+                                @if ($hot->resolution == 0)
+                                    HD
+                                @elseif ($hot->resolution == 1)
+                                    FullHD
+                                @else
+                                    Trailer
+                                @endif
+                            </div>
+                            <span class="text-white">{{ $hot->thoiluong }} min</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        @endforeach
     </div>
 @endsection

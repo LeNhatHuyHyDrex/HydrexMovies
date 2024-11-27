@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\HomeController;
@@ -11,7 +11,7 @@ use App\Http\Controllers\MovieController;
 use App\Http\Controllers\EpisodeController;
 use App\Http\Controllers\CustomerPackageController;
 use App\Http\Controllers\CustomerController;
-
+use App\Http\Controllers\FavoriteController;
 
 /*
 |--------------------------------------------------------------------------
@@ -24,12 +24,14 @@ use App\Http\Controllers\CustomerController;
 |
 */
 //Trang chính index vào hàm home
+Route::post('/notification/mark-as-read', [NotificationController::class, 'markAsRead'])->name('notification.markAsRead');
 Route::get('/', [IndexController::class, 'home'])->name('homepage');
 Route::get('/danh-muc/{slug}', [IndexController::class, 'category'])->name('category');
 Route::get('/the-loai/{slug}', [IndexController::class, 'genre'])->name('genre');
 Route::get('/quoc-gia/{slug}', [IndexController::class, 'country'])->name('country');
 
 Route::get('/phim/{slug}', [IndexController::class, 'movie'])->name('movie');
+Route::get('/xem-trailer/{slug}', [MovieController::class, 'watchTrailer'])->name('watch_trailer');
 Route::get('/xem-phim/{slug}/{tap}', [IndexController::class, 'watch']);
 Route::get('/so-tap', [IndexController::class, 'episode'])->name('so-tap');
 Route::get('/nam/{year}', [IndexController::class,'year']);
@@ -77,4 +79,52 @@ Route::get('/update-season-phim', [MovieController::class,'update_season']);
 // login
 Route::get('/add-customer', [IndexController::class, 'add_customer'])->name('sign-up');
 // Route::get('/add-customer', [IndexController::class, 'add_customer'])->name('sign-up');
+Route::resource('/notification', NotificationController::class);
 
+
+
+//Bảo mật trang admin
+Route::group(['middleware' => 'auth'], function () {
+    // Category routes
+    Route::get('/category/create', [CategoryController::class, 'create'])->name('category.create');
+    Route::post('/category/store', [CategoryController::class, 'store'])->name('category.store');
+    Route::put('/category/update/{id}', [CategoryController::class, 'update'])->name('category.update');
+
+    // Genre routes
+    Route::get('/genre/create', [GenreController::class, 'create'])->name('genre.create');
+    Route::post('/genre/store', [GenreController::class, 'store'])->name('genre.store');
+    Route::put('/genre/update/{id}', [GenreController::class, 'update'])->name('genre.update');
+
+    // Country routes
+    Route::get('/country/create', [CountryController::class, 'create'])->name('country.create');
+    Route::post('/country/store', [CountryController::class, 'store'])->name('country.store');
+    Route::put('/country/update/{id}', [CountryController::class, 'update'])->name('country.update');
+
+    // Movie routes
+    Route::get('/movie/create', [MovieController::class, 'create'])->name('movie.create');
+    Route::post('/movie/store', [MovieController::class, 'store'])->name('movie.store');
+    Route::put('/movie/update/{id}', [MovieController::class, 'update'])->name('movie.update');
+
+    // Episode routes
+    Route::get('/episode/create', [EpisodeController::class, 'create'])->name('episode.create');
+    Route::post('/episode/store', [EpisodeController::class, 'store'])->name('episode.store');
+    Route::put('/episode/update/{id}', [EpisodeController::class, 'update'])->name('episode.update');
+
+    // Customer Package routes
+    Route::get('/customer_package/create', [CustomerPackageController::class, 'create'])->name('customer_package.create');
+    Route::post('/customer_package/store', [CustomerPackageController::class, 'store'])->name('customer_package.store');
+    Route::put('/customer_package/update/{id}', [CustomerPackageController::class, 'update'])->name('customer_package.update');
+
+    // Customer routes
+    Route::get('/customer/create', [CustomerController::class, 'create'])->name('customer.create');
+    Route::post('/customer/store', [CustomerController::class, 'store'])->name('customer.store');
+    Route::put('/customer/update/{id}', [CustomerController::class, 'update'])->name('customer.update');
+
+    
+    // Notification routes
+    Route::resource('/notification', NotificationController::class);
+
+
+
+  
+});
