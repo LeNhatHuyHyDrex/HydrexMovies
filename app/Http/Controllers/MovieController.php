@@ -105,6 +105,12 @@ class MovieController extends Controller
 
         $movie->ngaytao = Carbon::now('Asia/Ho_Chi_Minh');
         $movie->ngaycapnhat = Carbon::now('Asia/Ho_Chi_Minh');
+            // Lấy điểm IMDb từ API
+        $imdbRating = $this->getImdbRating($data['name_eng']);
+        if ($imdbRating) {
+            $movie->imdb_rating = $imdbRating;  // Lưu điểm IMDb vào cơ sở dữ liệu
+        }
+
         // thêm nhiều thể loại phim
         foreach($data['genre'] as $key => $gen){
             $movie->genre_id = $gen[0];
@@ -191,7 +197,11 @@ class MovieController extends Controller
         $movie->country_id = $data['country_id'];
 
         $movie->ngaycapnhat = Carbon::now('Asia/Ho_Chi_Minh');
-
+        // Lấy điểm IMDb từ API
+        $imdbRating = $this->getImdbRating($data['name_eng']);
+        if ($imdbRating) {
+            $movie->imdb_rating = $imdbRating;  // Cập nhật điểm IMDb
+        }
         
         //them hinh anh
         $get_image = $request->file('image');
@@ -260,6 +270,32 @@ public function destroy($id)
 
         return view('pages.watch_trailer', compact('movie','category','genre','country'));
     }
+    // Hàm để gọi API và lấy điểm IMDb
+// Hàm để gọi API và lấy điểm IMDb
+private function getImdbRating($name_eng)
+{
+    $apiKey = 'b7fc8fb'; // Thay bằng API key của bạn
+    $url = "http://www.omdbapi.com/?t=" . urlencode($name_eng) . "&apikey=" . $apiKey;
+    
+    // Gửi request đến API
+    $response = file_get_contents($url);
+    $data = json_decode($response, true);
+
+    // Kiểm tra nếu có Ratings từ API
+    if (isset($data['Ratings']) && is_array($data['Ratings'])) {
+        foreach ($data['Ratings'] as $rating) {
+            // Kiểm tra xem nguồn có phải là IMDb không
+            if ($rating['Source'] == 'Internet Movie Database') {
+                // Lấy phần điểm trước dấu "/"
+                $ratingValue = explode('/', $rating['Value'])[0];
+                return $ratingValue;  // Trả về chỉ điểm IMDb (ví dụ: 7.5)
+            }
+        }
+    }
+
+    return null;  // Nếu không tìm thấy điểm IMDb, trả về null
+}
+
    
 
 }

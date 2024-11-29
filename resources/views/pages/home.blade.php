@@ -1,7 +1,6 @@
 
 @extends('layout')
 @section('content')
-
     <section id="home" class="iq-main-slider p-0">
         <div id="home-slider" class="slider m-0 p-0">
 
@@ -14,6 +13,13 @@
                                 <h1 class="slider-text big-title title text-uppercase" data-animation-in="fadeInLeft" data-delay-in="0.6">
                                     <a href="{{ route('movie', $hot->slug) }}">{{ $hot->title }}</a>
                                 </h1>
+                                 <div class="d-flex flex-wrap align-items-center fadeInLeft animated"
+                                    data-animation-in="fadeInLeft" style="opacity: 1;">
+                                    <div class="slider-ratting d-flex align-items-center mr-4 mt-2 mt-md-3">
+                                        <!-- Component ImdbRating sẽ hiển thị sao dựa trên điểm imdb_rating -->
+                                        <x-imdb-rating :imdbRating="$hot->imdb_rating" />
+                                    </div>
+                                 </div>
                                 <div class="trending-list" data-animation-in="fadeInUp" data-delay-in="1.2">
                                     <div class="text-primary title">
                                         Thể Loại: <span class="text-body">
@@ -48,7 +54,7 @@
                                            class="btn btn-hover iq-button"
                                            data-animation-in="fadeInUp"
                                            data-delay-in="1.4">
-                                            <i class="fa fa-play mr-2" aria-hidden="true"></i>Xem Ngay
+                                            <i class="fa fa-play mr-2" aria-hidden="true"></i>Xem Trailer
                                         </a>
                                         <a href="{{ route('movie', $hot->slug) }}"
                                            class="btn btn-link"
@@ -61,7 +67,7 @@
                                            class="btn btn-hover iq-button"
                                            data-animation-in="fadeInUp"
                                            data-delay-in="1.4">
-                                            <i class="fa fa-play mr-2" aria-hidden="true"></i>Xem phim
+                                            <i class="fa fa-play mr-2" aria-hidden="true"></i>Xem Trailer
                                         </a>
                                         <a href="{{ route('movie', $hot->slug) }}"
                                            class="btn btn-link"
@@ -71,6 +77,7 @@
                                         </a>
                                     @endif
                                 </div>
+
                             </div>
                         </div>
                     </div>
@@ -86,18 +93,13 @@
                 <circle r="20" cy="22" cx="22" id="test"></circle>
             </symbol>
         </svg>
-
     </section>
-
-
-
-
-{{-- quảng cáo --}}
-
-
 <div class="main-content">
 
-    @foreach ($category_home as $key => $cate_home)
+    @foreach ($category_home->sortBy(function($cate_home) {
+        // Đặt null về vị trí -1 để nó đứng đầu trong danh sách
+        return $cate_home->position === null ? -1 : $cate_home->position;
+    }) as $key => $cate_home)
         <section id="iq-favorites">
             <div class="container-fluid">
                 <div class="row">
@@ -109,7 +111,14 @@
                         <div class="favorites-contens">
                             <ul class="favorites-slider list-inline row p-0 mb-0">
                                 {{-- item --}}
-                                @foreach ($cate_home->movie->random(5) as $key => $mov)
+                                @php
+                                    // Lấy danh sách phim trong danh mục
+                                    $movies = $cate_home->movie;
+                                    // Nếu số lượng phim ít hơn 5, chỉ lấy toàn bộ phim
+                                    $randomMovies = $movies->count() < 5 ? $movies : $movies->random(5);
+                                @endphp
+                                
+                                @foreach ($randomMovies as $key => $mov)
                                     <li class="slide-item">
                                         <div class="block-images position-relative">
                                             <div class="img-box">
@@ -133,7 +142,6 @@
                                                             Trailer
                                                         @endif
                                                     </div>
-                                                    {{-- sub --}}
                                                     <div class="badge badge-secondary p-1 mr-2">
                                                         @if ($mov->sub == 0)
                                                             Phụ Đề
@@ -150,25 +158,26 @@
                                                 </div>
                                                 <div class="hover-buttons">
                                                     @if(Session::get('customer_id'))
-                                                    <a href="{{ route('movie', $mov->slug) }}">
-                                                        <span class="btn btn-hover iq-button">
-                                                            <i class="fa fa-play mr-1" aria-hidden="true"></i>
-                                                            Xem phim
-                                                        </span>
-                                                    </a>
+                                                        <a href="{{ route('movie', $mov->slug) }}">
+                                                            <span class="btn btn-hover iq-button">
+                                                                <i class="fa fa-play mr-1" aria-hidden="true"></i>
+                                                                Xem phim
+                                                            </span>
+                                                        </a>
                                                     @else
-                                                    <a href="{{ route('customer-login') }}">
-                                                        <span class="btn btn-hover iq-button">
-                                                            <i class="fa fa-play mr-1" aria-hidden="true"></i>
-                                                            Xem phim
-                                                        </span>
-                                                    </a>
+                                                        <a href="{{ route('customer-login') }}">
+                                                            <span class="btn btn-hover iq-button">
+                                                                <i class="fa fa-play mr-1" aria-hidden="true"></i>
+                                                                Xem phim
+                                                            </span>
+                                                        </a>
                                                     @endif
                                                 </div>
                                             </div>
                                         </div>
                                     </li>
                                 @endforeach
+                                
                             </ul>
                         </div>
                     </div>
@@ -176,12 +185,13 @@
             </div>
         </section>
     @endforeach
+    
 
 
         {{-- sidebar phim hot --}}
-        {{-- @include('pages.include.sidebar') --}}
+
         {{-- end: sidebar phim hot --}}
-    </div>
+    </div> 
     <section id="iq-suggestede">
             <div class="container-fluid">
                 <div class="row">
@@ -259,9 +269,128 @@
                     </div>
                 </div>
             </div>
-        </section>
-    <section class="iq-main-slider p-0">
-        <div id="tvshows-slider">
+    </section>
+    <section id="iq-topten">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12 overflow-hidden">
+                    <div class="topten-contents">
+                        <h4 class="main-title iq-title topten-title">
+                            Top 10 Movies có điểm (Imdb) cao nhất website
+                        </h4>
+                 
+                        <ul id="top-ten-slider" class="list-inline p-0 m-0 d-flex align-items-center">
+                            @foreach ($top_imdb as $movie)
+                            <li class="slick-bg">
+                                <a href="{{ route('movie', $movie->slug) }}">
+                                    <img src="{{ asset('uploads/movie/' . $movie->image) }}" class="img-fluid w-100" alt="{{ $movie->title }}" />
+                                    
+                                </a>
+                            </li>
+                            @endforeach
+                        </ul>
+                        <div class="vertical_s">
+                            <ul id="top-ten-slider-nav" class="list-inline p-0 m-0 d-flex align-items-center">
+                                @foreach ($top_imdb as $movie)
+                                <li>
+                                    <div class="block-images position-relative">
+                                        <a href="{{ route('movie', $movie->slug) }}">
+                                            <img src="{{ asset('uploads/movie/' . $movie->image) }}" class="img-fluid w-100" alt="{{ $movie->title }}" />
+                                        </a>
+                                        <div class="block-description">
+                                            <h5>{{ $movie->title }}</h5>
+                                            <div class="movie-time d-flex align-items-center my-2">
+                                                <div class="badge badge-secondary p-1 mr-2">
+                                                    @if ($movie->resolution == 0)
+                                                        HD
+                                                    @elseif ($movie->resolution == 1)
+                                                        FullHD
+                                                    @else
+                                                        Trailer
+                                                    @endif
+                                                </div>
+                                                <span class="text-white">
+                                                    @if ($movie->season != 0)
+                                                     Season {{ $movie->season }}
+                                                    @endif
+                                                </span>
+                                              </div>
+                                              <div class="hover-buttons">
+                                                @if(Session::get('customer_id'))
+                                                <a href="{{ route('movie', $movie->slug) }}">
+                                                    <span class="btn btn-hover iq-button">
+                                                        <i class="fa fa-play mr-1" aria-hidden="true"></i>
+                                                        Xem phim
+                                                    </span>
+                                                </a>
+                                                @else
+                                                <a href="{{ route('customer-login') }}">
+                                                    <span class="btn btn-hover iq-button">
+                                                        <i class="fa fa-play mr-1" aria-hidden="true"></i>
+                                                        Xem phim
+                                                    </span>
+                                                </a>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="parallex" class="parallax-window" 
+    style="background: url('{{ asset('uploads/movie/' . $phim_hot_random[0]->image) }}') center center; background-size: cover; background-attachment: fixed;">
+    <div class="container-fluid h-100">
+        <div class="row align-items-center justify-content-center h-100 parallaxt-details">
+            <div class="col-lg-4 r-mb-23">
+                <div class="text-left">
+                    <h1 class="slider-text big-title title text-uppercase" data-animation-in="fadeInLeft" data-delay-in="0.6">
+                        <!-- Liên kết tới trang chi tiết phim -->
+                        <a href="{{ route('movie', $phim_hot_random[0]->slug) }}">{{ $phim_hot_random[0]->name_eng }}</a>
+                    </h1>
+                    <div class="parallax-ratting d-flex align-items-center mt-3 mb-3">
+                        <!-- Hiển thị điểm IMDb -->
+                        <x-imdb-rating :imdbRating="$phim_hot_random[0]->imdb_rating" />
+                    </div>
+                    <div class="movie-time d-flex align-items-center mb-3">
+                        <div class="badge badge-secondary mr-3">
+                            @if ($rec->resolution == 0)
+                            HD
+                        @elseif ($rec->resolution == 1)
+                            FullHD
+                        @else
+                            Trailer
+                        @endif
+                        </div>
+                        <!-- Thời gian phim -->
+                        <h6 class="text-white">{{ $phim_hot_random[0]->duration }}</h6>
+                    </div>
+                    {{-- <p>{{ $phim_hot_random[0]->description }}</p> --}}
+                    <div class="parallax-buttons">
+                        <!-- Các nút xem ngay và chi tiết -->
+                        <a href="{{ route('movie', $phim_hot_random[0]->slug) }}" class="btn btn-hover">Xem Ngay</a>
+                        <a href="{{ route('movie', $phim_hot_random[0]->slug) }}" class="btn btn-link">CHI TIẾT</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="parallax-img">
+                    <!-- Hình ảnh của phim hot random -->
+                    <a href="{{ route('movie', $phim_hot_random[0]->slug) }}">
+                        <img src="{{ asset('uploads/movie/' . $phim_hot_random[0]->image) }}" class="img-fluid w-100" alt="{{ $phim_hot_random[0]->title }}">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <section class="iq-main-slider p-0" style="margin-bottom: 100px">
+        <div id="tvshows-slider" >
             @foreach ($phimhot as $key => $hot)
             <div>
                 <a href="{{ route('movie', ['slug' => $hot->slug]) }}">
@@ -289,6 +418,29 @@
                 </a>
             </div>
             @endforeach
+        </div>
+    </section>
+    <section id="parallex" class="parallax-window2" style="background: url('/images/admin/huy1.jpg') center center; background-size: cover; background-attachment: fixed; position: relative;">
+        <div class="container-fluid h-100">
+            <div class="row align-items-center justify-content-center h-100 parallaxt-details">
+                <div class="col-lg-4 r-mb-23">
+                    <div class="text-left">
+                        <h1 class="slider-text big-title title text-uppercase" data-animation-in="fadeInLeft" data-delay-in="0.6">
+                            Lê Nhật Huy (HyDrex)
+                        </h1>
+                        <p>Admin của trang Web, là một sinh viên năm 2 của trường VKU, 
+                            tôi nhận thấy xu hướng mọi người thích coi phim tại nhà, 
+                            hoặc coi phim ở mọi nơi, bất kỳ lúc nào. Thế nên tôi xây dựng trang web này để tổng hợp những phim hay,
+                             ở đa dạng thể loại từ phim anime tới phim bom tấn, phim tâm lý nặng đô, có những phim sẽ thay đổi cả góc nhìn đời sống của bạn,…
+                             .nội dung phim trên trang web HyDrex Movies được chắc lọc kỹ càng, đảm bảo sẽ đem đến cho bạn những buổi coi phim chất lượng.</p>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="parallax-img2">
+                            <img src="images/admin/Huy.png" class="img-fluid w-100" alt="bailey">
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 @endsection

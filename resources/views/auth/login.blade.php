@@ -1,5 +1,5 @@
 @extends('layouts.app')
-<link rel="stylesheet" href='{{ asset('css/admin-red_black.css') }}' />
+<link id="theme-css" rel="stylesheet" href="{{ asset('css/admin.css?v=1.0.1') }}">
 @section('content')
 <div class="container">
     <div class="row justify-content-center">

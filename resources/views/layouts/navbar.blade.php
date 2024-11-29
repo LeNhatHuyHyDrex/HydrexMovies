@@ -1,31 +1,24 @@
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-<link id="theme-css" rel="stylesheet" href='{{ asset('css/admin.css') }}' />
-<link id="theme-css" rel="stylesheet" href='{{ asset('css/switch_color_admin.css') }}' />
+<!-- Font Awesome từ CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css?v=1.0.1">
+<link id="theme-css" rel="stylesheet" href="{{ asset('css/admin.css?v=1.0.1') }}">
+<link id="theme-css" rel="stylesheet" href="{{ asset('css/switch_color_admin.css?v=1.0.1') }}">
 <style>
-  /* Lớp mặc định để ngăn nháy nền */
 html {
-    opacity: 0; /* Bắt đầu ẩn nội dung */
-    transition: opacity 0.3s ease; /* Hiệu ứng mờ dần */
+    opacity: 0;
+    transition: opacity 0.3s ease;
 }
-
-/* Hiển thị nội dung khi trang đã tải */
 html.loaded {
     opacity: 1;
 }
-
-
-/* Nút nguồn mặc định */
 #power-toggle i {
     color: #020202; /* Màu đỏ mặc định */
     transition: color 0.3s ease, background-color 0.3s ease; /* Hiệu ứng chuyển màu */
     border-radius: 50%; /* Bo tròn biểu tượng */
     padding: 10px; /* Khoảng cách bên trong để tạo hình tròn */
 }
-
-/* Nút nguồn khi bị vô hiệu hóa */
 #power-toggle i.disabled {
-    background-color: #999; /* Màu xám khi bị vô hiệu hóa */
-    color: #000000; /* Màu xám khi bị vô hiệu hóa */
+    background-color: #999;
+    color: #000000;
 }
 
 </style>
@@ -69,11 +62,11 @@ html.loaded {
       <div id="theme-switch" class="toggle">
           <div class="toggle-handle sun"></div>
       </div>
-      <button id="power-toggle" class="btn btn-icon">
-        <i class="fas fa-power-off"></i>
-    </button>
-  </div>
-  </div>
+        <button id="power-toggle" class="btn btn-icon">
+          <i class="fas fa-power-off"></i>
+        </button>
+      </div>
+   </div>
 </nav>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -104,17 +97,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 themeSwitch.querySelector(".toggle-handle").classList.add("moon");
                 themeLabel.textContent = "";
                 themeLabel.style.color = "#fff";
-                themeLink.href = '{{ asset('css/admin-red_black.css') }}?v={{ time() }}"';
+                themeLink.href = '{{ asset('css/admin-red_black.css?v=1.0.1') }}';
             } else {
                 themeSwitch.classList.remove("active");
                 themeSwitch.querySelector(".toggle-handle").classList.remove("moon");
                 themeSwitch.querySelector(".toggle-handle").classList.add("sun");
                 themeLabel.textContent = "";
                 themeLabel.style.color = "#000";
-                themeLink.href = '{{ asset('css/admin.css') }}?v={{ time() }}"';
+                themeLink.href = '{{ asset('css/admin.css?v=1.0.1') }}';
             }
         }
-    }
+    } 
 
     // Gọi restoreTheme khi DOM sẵn sàng
     restoreTheme();
@@ -142,4 +135,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 </script>
-<script src="{{ asset('js/checkform.js') }}"></script>
+<script src="{{ asset('js/checkform.js?v=1.0.1') }}"></script>
+
+
+

@@ -1,13 +1,12 @@
 @extends('layout')
 @section('content')
 
+</style>
     <section class=" overlay-wrapper iq-main-slider">
         <div class="img_pMovie" style="padding-top: 80px; overflow: hidden; "> <!-- Đặt chiều cao phù hợp -->
             <img src="{{ asset('uploads/movie/' . $movie->image) }}"
                 style="width: 100%; height: 100%; object-fit: cover; background-position: center;">
         </div>
-
-
         <div class="banner-caption">
             @if ($movie->resolution != 2)
                 <div class="position-relative mb-4">
@@ -22,22 +21,7 @@
                     </a>
                 </div>
             @endif
-            {{-- <ul class="list-inline p-0 m-0 share-icons music-play-lists">
-                <li><span><i class="ri-add-line"></i></span></li>
-                <li><span><i class="ri-heart-fill"></i></span></li>
-                <li class="share">
-                    <span><i class="ri-share-fill"></i></span>
-                    <div class="share-box">
-                        <div class="d-flex align-items-center">
-                            <a href="#" class="share-ico"><i class="ri-facebook-fill"></i></a>
-                            <a href="#" class="share-ico"><i class="ri-twitter-fill"></i></a>
-                            <a href="#" class="share-ico"><i class="ri-links-fill"></i></a>
-                        </div>
-                    </div>
-                </li>
-            </ul> --}}
         </div>
-
     </section>
     <!-- Banner End -->
     <!-- MainContent -->
@@ -49,7 +33,9 @@
                         <h1 class="trending-text list-inline big-title text-uppercase mt-0">{{ $movie->title }}</h1>
 
                         <h5 class="trending-text big-title mt-0">{{ $movie->name_eng }}</h5>
-
+                        <div class="text-primary title" style="padding: 5px">
+                            <x-imdb-rating :imdbRating="$movie->imdb_rating" />
+                        </div>
                        
 
                         <div class="text-primary title" style="padding: 5px">
@@ -123,19 +109,6 @@
                                 </ul>
                             </div>
                         @endif
-
-                                    {{-- <div class="d-flex align-items-center text-white text-detail">
-                            <span class="badge badge-secondary p-3">18+</span>
-                            <span >{{$movie->category->title}}</span>
-                            <span class="trending-year">2020</span>
-                            </div>
-                                    <div class="d-flex align-items-center series mb-4">
-                                        <a href="javascript:void();"><img src="images/trending/trending-label.png" class="img-fluid"
-                                                alt=""></a>
-                                        <span class="text-gold ml-3">#2 in Series Today</span>
-                                    </div> --}}
-
-
                         <h6 style="padding: 10px">NỘI DUNG PHIM:</h6>
                         <p style="padding: 10px"> {{ $movie->description }}</p>
                         {{-- trailer phim --}}
@@ -169,23 +142,6 @@
             </div>
         </section>
         <section class="container-fluid seasons">
-            {{-- <div class="iq-custom-select d-inline-block sea-epi s-margin">
-                <select name="cars" class="form-control season-select">
-                    <option value="season1">Season 1</option>
-                    <option value="season2">Season 2</option>
-                    <option value="season3">Season 3</option>
-                </select>
-            </div>
-            <ul class="trending-pills d-flex nav nav-pills align-items-center text-center s-margin" role="tablist">
-                <li class="nav-item">
-                    <a class="nav-link active show" data-toggle="pill" href="#episodes" role="tab"
-                        aria-selected="true">Episodes</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" data-toggle="pill" href="#popularclips" role="tab" aria-selected="false">Popular
-                        Clips</a>
-                </li>
-            </ul> --}}
             <div class="tab-content">
                 <div id="episodes" class="tab-pane fade active show" role="tabpanel">
                     <div class="block-space">
@@ -202,8 +158,6 @@
 
                                             <div class="episode-play-info">
                                                 <div class="episode-play">
-
-                                                    {{-- đường dẫn vào trang xem phim theo tập --}}
                                                     <a href="{{ url('xem-phim/' . $ep->movie->slug . '/tap-' . $ep->episode) }}">
                                                         <i class="fas fa-play mr-1"></i>
                                                     </a>
@@ -302,33 +256,6 @@
                                                         @endif
                                                 </div>
                                             </div>
-                                            {{-- <div class="block-social-info">
-                                                <ul class="list-inline p-0 m-0 music-play-lists">
-                                                    <li class="share">
-                                                        <span><i class="ri-share-fill"></i></span>
-                                                        <div class="share-box">
-                                                            <div class="d-flex align-items-center">
-                                                                <a href="https://www.facebook.com/sharer?u=https://iqonic.design/wp-themes/streamit_wp/movie/shadow/"
-                                                                    target="_blank" rel="noopener noreferrer"
-                                                                    class="share-ico" tabindex="0"><i
-                                                                        class="ri-facebook-fill"></i></a>
-                                                                <a href="https://twitter.com/intent/tweet?text=Currentlyreading"
-                                                                    target="_blank" rel="noopener noreferrer"
-                                                                    class="share-ico" tabindex="0"><i
-                                                                        class="ri-twitter-fill"></i></a>
-                                                                <a href="#"
-                                                                    data-link="https://iqonic.design/wp-themes/streamit_wp/movie/shadow/"
-                                                                    class="share-ico iq-copy-link" tabindex="0"><i
-                                                                        class="ri-links-fill"></i></a>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                    <li><span><i class="ri-heart-fill"></i></span>
-                                                        <span class="count-box">19+</span>
-                                                    </li>
-                                                    <li><span><i class="ri-add-line"></i></span></li>
-                                                </ul>
-                                            </div> --}}
                                         </div>
 
                                     </li>

@@ -107,35 +107,7 @@
                                                     @endif
                                                 </div>
                                             </div>
-                                            {{-- <div class="block-social-info">
-                                                <ul class="list-inline p-0 m-0 music-play-lists">
-                                                    <li class="share">
-                                                        <span><i class="ri-share-fill"></i></span>
-                                                        <div class="share-box">
-                                                            <div class="d-flex align-items-center">
-                                                                <a href="https://www.facebook.com/sharer?u=https://iqonic.design/wp-themes/streamit_wp/movie/shadow/"
-                                                                    target="_blank" rel="noopener noreferrer"
-                                                                    class="share-ico" tabindex="0"><i
-                                                                        class="ri-facebook-fill"></i></a>
-                                                                <a href="https://twitter.com/intent/tweet?text=Currentlyreading"
-                                                                    target="_blank" rel="noopener noreferrer"
-                                                                    class="share-ico" tabindex="0"><i
-                                                                        class="ri-twitter-fill"></i></a>
-                                                                <a href="#"
-                                                                    data-link="https://iqonic.design/wp-themes/streamit_wp/movie/shadow/"
-                                                                    class="share-ico iq-copy-link" tabindex="0"><i
-                                                                        class="ri-links-fill"></i></a>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                    <li>
-                                                        <span><i class="ri-heart-fill"></i></span>
-                                                        <span class="count-box">19+</span>
-                                                    </li>
-                                                    <li><span><i class="ri-add-line"></i></span></li>
-
-                                                </ul>
-                                            </div> --}}
+                                 
                                         </div>
                                     </li>
                                 @endforeach
@@ -151,11 +123,11 @@
                 <div class="row">
                     <div class="col-sm-12 overflow-hidden">
                         <div class="iq-main-header d-flex align-items-center justify-content-between">
-                            <h4 class="main-title">Best Bengali Movies</h4>
+                            <h4 class="main-title">Top Phim có {{ $tag }} Hay Nhất</h4>
                         </div>
                         <div class="upcoming-contens">
                             <ul class="favorites-slider list-inline row p-0 mb-0">
-                                @foreach ($phimhot as $key => $hot)
+                                @foreach ($phimhot_tags as $key => $hot)
                                 <li class="slide-item">
                                     <div class="block-images position-relative">
                                         <div class="img-box">

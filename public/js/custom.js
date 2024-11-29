@@ -224,8 +224,9 @@ Index Of Script
 				settings: {
 				asNavFor: false,
 				arrows: true,
-				nextArrow: '<button class="NextArrow"><i class="ri-arrow-right-s-line"></i></button>',
-				prevArrow: '<button class="PreArrow"><i class="ri-arrow-left-s-line"></i></button>',
+				nextArrow: '<button class="NextArrow"><i class="fa-solid fa-angles-right"></i></button>',
+				
+				prevArrow: '<button class="PreArrow"><i class="fa-solid fa-angles-left"></i></button>',
 				}
 			}
 			]
@@ -240,8 +241,8 @@ Index Of Script
 			vertical:true,
 			verticalSwiping: true,
 			centerMode: false,
-			nextArrow:'<button class="NextArrow"><i class="ri-arrow-down-s-line"></i></button>',
-			prevArrow:'<button class="PreArrow"><i class="ri-arrow-up-s-line"></i></button>',
+			nextArrow:'<button class="NextArrow"> <img src="/images/icon/angles-down-solid.svg" alt="Next Arrow" width="35" height="35"></button>',
+			prevArrow:'<button class="PreArrow"> <img src="/images/icon/angles-up-solid.svg" alt="Next Arrow" width="35" height="35"></button>',
 			focusOnSelect: true,
 			responsive: [		    
 				{

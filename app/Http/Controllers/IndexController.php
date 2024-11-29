@@ -414,7 +414,15 @@ class IndexController extends Controller
         ->where('status', 1)
         ->orderBy('id', 'ASC')
         ->get();
-        return view('pages.home', compact('category', 'genre', 'country', 'category_home', 'phimhot', 'phimhot_sidebar', 'phimhot_trailer','movie_recommend'));
+        $imdb = Movie::select('id', 'imdb_rating')->get(); 
+        $top_imdb = Movie::orderBy('imdb_rating', 'desc')->where('movie_recommend',0)->limit(10)->get();
+        $phim_hot_random = Movie::where('phim_hot', 1)
+        ->where('status', 1)
+        ->where('movie_recommend', 0) 
+        ->orderBy(DB::raw('RAND()'))
+        ->take(1)
+        ->get();
+        return view('pages.home', compact('category', 'genre', 'country', 'category_home', 'phimhot', 'phimhot_sidebar', 'phimhot_trailer','movie_recommend','imdb','top_imdb','phim_hot_random'));
     }
     public function category($slug){
         $phimhot_trailer = Movie::where('resolution',2)->where('status',1)->orderBy('ngaycapnhat','DESC')-> take('3')->get();
@@ -429,8 +437,9 @@ class IndexController extends Controller
         $cate_slug = Category::where('slug',$slug)->first(); 
         $phimhot =Movie::where('category_id',$cate_slug->id)->where('phim_hot',1)->where('status',1)->where('movie_recommend',0)->where('resolution', '!=', 2)->orderBy('ngaycapnhat','DESC')->get();
         $movie = Movie::where('category_id',$cate_slug->id)->where('movie_recommend',0)->orderBy('ngaycapnhat','DESC')->paginate(40); 
+        $imdb = Movie::select('id', 'imdb_rating')->get();
         
-        return view('pages.category', compact('category', 'genre', 'country', 'cate_slug', 'movie', 'phimhot_sidebar','phimhot','movie_recommend','phimhot_trailer'));
+        return view('pages.category', compact('category', 'genre', 'country', 'cate_slug', 'movie', 'phimhot_sidebar','phimhot','movie_recommend','phimhot_trailer','imdb'));
     }
     public function year($year){
         $phimhot_trailer = Movie::where('resolution',2)->where('status',1)->orderBy('ngaycapnhat','DESC')-> take('3')->get();
@@ -444,7 +453,8 @@ class IndexController extends Controller
         $year = $year; 
         $phimhot =Movie::where('year',$year)->where('phim_hot',1)->where('status',1)->where('movie_recommend',0)->where('resolution', '!=', 2)->orderBy('ngaycapnhat','DESC')->get();
         $movie = Movie::where('year',$year)->orderBy('ngaycapnhat','DESC')->paginate(40); 
-        return view('pages.year', compact('category', 'genre', 'country', 'year', 'movie', 'phimhot_sidebar','phimhot','movie_recommend','phimhot_trailer'));
+        $imdb = Movie::select('id', 'imdb_rating')->get();
+        return view('pages.year', compact('category', 'genre', 'country', 'year', 'movie', 'phimhot_sidebar','phimhot','movie_recommend','phimhot_trailer','imdb'));
     }
     public function tag($tag){
         $phimhot_trailer = Movie::where('resolution',2)->where('status',1)->orderBy('ngaycapnhat','DESC')-> take('3')->get();
@@ -455,10 +465,18 @@ class IndexController extends Controller
         $category = Category::orderBy('id','DESC')->get();
         $genre = Genre::orderBy('id','DESC')->get();
         $country = Country::orderBy('id','DESC')->get();
-
+        $imdb = Movie::select('id', 'imdb_rating')->get();
         $tag = $tag; 
         $movie = Movie::where('tags','LIKE', '%'.$tag.'%' )->orderBy('ngaycapnhat','DESC')->paginate(40); 
-        return view('pages.tag', compact('category', 'genre', 'country', 'tag', 'movie', 'phimhot_sidebar','phimhot','movie_recommend','phimhot_trailer'));
+        $phimhot_tags = Movie::where('tags', 'LIKE', '%' . $tag . '%')  
+        ->where('phim_hot', 1)                   
+        ->where('status', 1)                      
+        ->where('movie_recommend', 0)             
+        ->where('resolution', '!=', 2)           
+        ->orderBy('ngaycapnhat', 'DESC')           
+        ->take(6)                                   
+        ->get();
+        return view('pages.tag', compact('category', 'genre', 'country', 'tag', 'movie', 'phimhot_sidebar','phimhot','movie_recommend','phimhot_trailer','imdb','phimhot_tags'));
     }
     public function genre($slug){
         $phimhot_trailer = Movie::where('resolution',2)->where('status',1)->orderBy('ngaycapnhat','DESC')-> take('3')->get();
@@ -477,9 +495,9 @@ class IndexController extends Controller
             $many_genre[] = $movi->movie_id;
         }
         $phimhot = Movie::whereIn('id', $many_genre)->where('phim_hot', 1)->where('status', 1)->where('movie_recommend', 0)->where('resolution', '!=', 2)->orderBy('ngaycapnhat', 'DESC')->get();
-        
+        $imdb = Movie::select('id', 'imdb_rating')->get();
         $movie = Movie::whereIn('id',$many_genre)->where('status', 1)->where('movie_recommend',0)->orderBy('ngaycapnhat','DESC')->paginate(40); 
-        return view('pages.genre', compact('category', 'genre', 'country', 'genre_slug', 'movie', 'phimhot_sidebar','phimhot','movie_recommend','phimhot_trailer'));
+        return view('pages.genre', compact('category', 'genre', 'country', 'genre_slug', 'movie', 'phimhot_sidebar','phimhot','movie_recommend','phimhot_trailer','imdb'));
     }
     public function country($slug){
         $phimhot_trailer = Movie::where('resolution',2)->where('status',1)->orderBy('ngaycapnhat','DESC')-> take('3')->get();
@@ -493,7 +511,8 @@ class IndexController extends Controller
         $country_slug = Country::where('slug',$slug)->first(); 
         $phimhot =  Movie::where('country_id',$country_slug->id)->where('phim_hot',1)->where('status',1)->where('movie_recommend',0)->where('resolution', '!=', 2)->orderBy('ngaycapnhat','DESC')->get();
         $movie = Movie::where('country_id',$country_slug->id)->where('movie_recommend',0)->orderBy('ngaycapnhat','DESC')->paginate(40); 
-        return view('pages.country', compact('category', 'genre', 'country', 'country_slug', 'movie', 'phimhot_sidebar','phimhot','movie_recommend','phimhot_trailer'));
+        $imdb = Movie::select('id', 'imdb_rating')->get();
+        return view('pages.country', compact('category', 'genre', 'country', 'country_slug', 'movie', 'phimhot_sidebar','phimhot','movie_recommend','phimhot_trailer','imdb'));
     }
     public function movie($slug){
 
@@ -504,23 +523,34 @@ class IndexController extends Controller
         $country = Country::orderBy('id','DESC')->get();
         $movie = Movie::with('category','genre','country')->where('slug',$slug)->where('status',1)->first(); 
         $episode_tapdau = Episode::with('movie')->where('movie_id',$movie->id)->orderBy('episode','ASC')->take(1)->first();
+        $imdb = Movie::select('id', 'imdb_rating')->get();
+       // Khởi tạo biến $many_genre là mảng rỗng mặc định
+        $many_genre = [];
+
+        // Kiểm tra nếu phim có thể loại
+        if ($movie->genre) {
+            // Lấy các movie_id của phim thuộc thể loại này từ bảng Movie_Genre
+            $movie_genre = Movie_Genre::where('genre_id', $movie->genre->id)->get();
+            $many_genre = $movie_genre->pluck('movie_id')->toArray(); // Lấy mảng movie_id
+        }
+
+    // Lọc các phim liên quan (cùng thể loại và danh mục)
         $related = Movie::with('category', 'genre', 'country', 'movie_genre')
-        ->where('movie_recommend',0)
-        ->where('status',1)
-        ->where('category_id', $movie->category->id) // Lọc theo danh mục
-        ->whereHas('genre', function ($query) use ($movie) {
-            $query->whereIn('genres.id', $movie->genre->pluck('id')->toArray());})
-        ->whereNotIn('slug', [$slug]) // Loại bỏ phim hiện tại
-        ->orderby(DB::raw('RAND()')) // Sắp xếp ngẫu nhiên
-        ->get();
-    
+                        ->where('movie_recommend', 0)
+                        ->where('status', 1)
+                        ->where('category_id', $movie->category->id) // Lọc theo danh mục
+                        ->whereIn('id', $many_genre) // Lọc theo thể loại
+                        ->whereNotIn('slug', [$slug]) // Loại bỏ phim hiện tại
+                        ->orderBy(DB::raw('RAND()')) // Sắp xếp ngẫu nhiên
+                        ->get();
+
         // Lấy ra ô tập gần nhất
         $episode = Episode::with('movie')->where('movie_id',$movie->id)->orderBy('episode','DESC')->take(4)->get();
         // lấy tổng tập phim đã thêm
         $episode_current_list = Episode::with('movie')->where('movie_id',$movie->id)->get();
         $episode_current_list_count = $episode_current_list->count();
         return view('pages.movie',compact('category', 'genre', 'country', 'movie', 'related', 'phimhot_sidebar', 'episode'
-        , 'episode_tapdau', 'episode_current_list_count','phimhot_trailer'));
+        , 'episode_tapdau', 'episode_current_list_count','phimhot_trailer','imdb'));
     }
     public function watch($slug,$tap){
         
@@ -532,6 +562,7 @@ class IndexController extends Controller
         $genre = Genre::orderBy('id','DESC')->get();
         $country = Country::orderBy('id','DESC')->get();
         $movie = Movie::with('category','genre','country','episode','customer_package')->where('slug',$slug)->where('status',1)->first(); 
+        $imdb = Movie::select('id', 'imdb_rating')->get();
         //lấy tập 1
         if(isset($tap)){
             $tapphim = $tap;
@@ -542,7 +573,7 @@ class IndexController extends Controller
             $episode = Episode::where('movie_id',$movie->id)->where('episode',$tapphim)->first();
         }
         
-        return view('pages.watch', compact('category', 'genre', 'country', 'movie','phimhot_sidebar','episode','tapphim','phimhot_trailer'));
+        return view('pages.watch', compact('category', 'genre', 'country', 'movie','phimhot_sidebar','episode','tapphim','phimhot_trailer','imdb'));
     }
     public function episode(){
         return view('pages.episode');
@@ -551,21 +582,5 @@ class IndexController extends Controller
         $movie = Movie::where('slug', $slug)->first();
         return view('watch_trailer', compact('movie'));
     }
-
-
-    // public function add_customer(Request $request){
-    //     $data = array();
-    //     $data['customer_name'] = $request->customer_name;
-    //     $data['customer_phone'] = $request->customer_phone;
-    //     $data['customer_email'] = $request->customer_email;
-    //     $data['customer_password'] = $request->customer_password;
-
-    //     $customer_id = DB::table('tbl_customers')->insertGetId($data);
-
-    //     Session::put('customer_id', $customer_id);
-    //     Session::put('customer_name', $request->customer_name);
-
-    //     return Redirect('pages.layout');
-    // }
 
 }

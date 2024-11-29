@@ -18,7 +18,6 @@
    <link rel="stylesheet" href="css/responsive.css"/>
 </head>
 <body>
-
 <!-- loader Start -->
 <!-- <div id="loading">
    <div id="loading-center">

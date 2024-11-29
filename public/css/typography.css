@@ -52,7 +52,7 @@ Import CSS
 Font
 -----------------------------------------------------------------------*/
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
-@font-face { font-family: 'SF Pro Display Semibold'; src: url(../fonts/helvetica/DancingScript-Regular-webfont.woff) format('woff'); }
+@font-face { font-family: 'SF Pro Display Semibold'; src: url(../fonts/helvetica/title.woff) format('woff'); }
 
 /*---------------------------------------------------------------------
 General

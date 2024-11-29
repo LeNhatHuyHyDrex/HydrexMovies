@@ -12,6 +12,9 @@
                         #searchInput::placeholder {
                             color: white; /* Đổi màu chữ placeholder thành màu trắng */
                         }
+                        #searchInput{
+                            color: white; /* Đổi màu chữ placeholder thành màu trắng */
+                        }
                     </style>
 
              </div>

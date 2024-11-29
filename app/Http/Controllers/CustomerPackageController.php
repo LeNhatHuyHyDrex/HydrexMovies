@@ -87,16 +87,35 @@ class CustomerPackageController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $data = $request->all();
+        // Xác thực dữ liệu
+        $validated = $request->validate([
+            'price' => 'required|numeric',
+            'title' => 'required|string|max:255',
+            'status' => 'required|boolean',
+            'description' => 'nullable|string',
+            // Các trường khác nếu cần
+        ]);
+    
         $customer_package = CustomerPackage::find($id);
-        $customer_package->price = $data['price'];
-        $customer_package->title = $data['title'];
-        $customer_package->status = $data['status'];
-        $customer_package->description = $data['description'];
+    
+        // Nếu không tìm thấy customer_package, trả về lỗi hoặc redirect
+        if (!$customer_package) {
+            return redirect()->back()->with('error', 'Customer package not found.');
+        }
+    
+        // Cập nhật dữ liệu
+        $customer_package->price = $validated['price'];
+        $customer_package->title = $validated['title'];
+        $customer_package->status = $validated['status'];
+        $customer_package->description = $validated['description'] ?? $customer_package->description;
         $customer_package->date_package = Carbon::now('Asia/Ho_Chi_Minh');
+        
         $customer_package->save();
-        return redirect()->back();
+    
+        // Redirect về trang trước đó và thông báo thành công
+        return redirect()->back()->with('status', 'Customer package updated successfully.');
     }
+    
 
     /**
      * Remove the specified resource from storage.

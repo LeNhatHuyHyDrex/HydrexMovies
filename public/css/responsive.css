@@ -120,17 +120,17 @@
   li.slide-item.slick-active:hover .block-images { transform: none; }
   .type { padding: 9px 10px; font-size: 13px; }
   li.slide-item .block-description {
-    margin-top: 16px; /* Điều chỉnh khoảng cách từ trên xuống */
+    margin-top: 16px; 
     display: flex;
     flex-direction: column;
-    justify-content: center; /* Căn giữa theo chiều dọc */
-    height: 100%; /* Đảm bảo chiều cao của khung chứa */
+    justify-content: center; 
+    height: 100%; 
   }
   li.slide-item .block-description .iq-title a {
-    display: inline-block; /* Đảm bảo rằng tiêu đề và nút xem phim được căn lề trái */
+    display: inline-block; 
   }
   li.slide-item .block-description .hover-buttons {
-    margin-top: 450x; /* Điều chỉnh khoảng cách từ trên xuống cho nút xem phim */
+    margin-top: 450x; 
   }
   .shows-img{
     height: 250px;
@@ -202,11 +202,17 @@
 }
 /*  Laptop */ 
 @media (min-width:576px) {
+  #home-slider h1.slider-text {margin: 15px 0px 0px;}
   .iq-search-bar a.search-toggle { display: none; }
   .shows-img{
     height: 450px;
   }
-  
+  .parallax-window {
+    height: 650px;
+  }
+  .parallax-window2 {
+    height: 600px;
+  }
   .img_pMovie{
     height: 550px;
   }
@@ -226,6 +232,12 @@
   }
   .img_pMovie{
     height: 920px;
+  }
+  .parallax-window {
+    height: 800px;
+  }
+  .parallax-window2 {
+    height: 960px;
   }
   
   }
@@ -368,5 +380,18 @@
   }
   .icon-box-content .widget-container .size-default{
     font-size: 14px;
+  }
+}
+/* Ẩn phần tử trên các màn hình có chiều rộng nhỏ hơn 1024px (khoảng màn hình laptop 14 inch trở xuống) */
+@media (max-width: 1024px) {
+  .parallax-window2 {
+      display: none; /* Ẩn toàn bộ section khi màn hình nhỏ */
+  }
+}
+
+/* Đảm bảo hiển thị trên màn hình lớn (từ 1024px trở lên) */
+@media (min-width: 1025px) {
+  .parallax-window2 {
+      display: block; /* Hiển thị lại phần tử khi màn hình lớn */
   }
 }
