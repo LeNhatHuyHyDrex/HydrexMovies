@@ -1,6 +1,5 @@
 @extends('layout')
 @section('content')
-
     <!-- MainContent -->
     <div class="main-content">
         <div class="container">

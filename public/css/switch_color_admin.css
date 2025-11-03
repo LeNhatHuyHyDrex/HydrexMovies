@@ -80,12 +80,12 @@
     }
 
     #power-toggle.disabled {
-        background-color: #555; /* Nút xám khi bị vô hiệu hóa */
+        background-color: #555; 
         color: #ccc;
         cursor: not-allowed;
     }
 
-    /* Nút gạt bị vô hiệu hóa */
+  
     #theme-switch.disabled {
         pointer-events: none;
         opacity: 0.5;

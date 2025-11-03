@@ -1,28 +1,34 @@
 @extends('layout')
 @section('content')
 
-</style>
-    <section class=" overlay-wrapper iq-main-slider">
-        <div class="img_pMovie" style="padding-top: 80px; overflow: hidden; "> <!-- Đặt chiều cao phù hợp -->
-            <img src="{{ asset('uploads/movie/' . $movie->image) }}"
-                style="width: 100%; height: 100%; object-fit: cover; background-position: center;">
-        </div>
-        <div class="banner-caption">
-            @if ($movie->resolution != 2)
-                <div class="position-relative mb-4">
+
+<section class="overlay-wrapper iq-main-slider">
+    <div class="img_pMovie" style="padding-top: 80px; overflow: hidden;"> 
+        <!-- Đặt chiều cao phù hợp -->
+        <img src="{{ asset('uploads/movie/' . $movie->image) }}" style="width: 100%; height: 100%; object-fit: cover; background-position: center;">
+    </div>
+    <div class="banner-caption">
+        @if ($movie->resolution != 2)
+            <div class="position-relative mb-4">
+                @if ($movie->copyright == 0)
+                    <div class="alert alert-warning text-center">
+                        Phim này chưa thể chiếu vì vấn đề bản quyền. Bạn có thể đặt vé tới để xem trực tiếp với những dịch vụ ưu đãi.
+                    </div>
+                @else
                     <a href="{{ route('category', [$movie->category->slug]) }}" class="d-flex align-items-center">
                         <div class="play-button">
                             <a href="{{ url('xem-phim/' . $movie->slug . '/tap-' . $episode_tapdau->episode) }}">
                                 <i class="fa fa-play"></i>
                             </a>
-
                         </div>
                         <h4 class="w-name text-white font-weight-700">{{ $movie->title }}</h4>
                     </a>
-                </div>
-            @endif
-        </div>
-    </section>
+                @endif
+            </div>
+        @endif
+    </div>
+</section>
+
     <!-- Banner End -->
     <!-- MainContent -->
     <div class="main-content">
@@ -33,9 +39,34 @@
                         <h1 class="trending-text list-inline big-title text-uppercase mt-0">{{ $movie->title }}</h1>
 
                         <h5 class="trending-text big-title mt-0">{{ $movie->name_eng }}</h5>
-                        <div class="text-primary title" style="padding: 5px">
-                            <x-imdb-rating :imdbRating="$movie->imdb_rating" />
+                        <div class="booking-button">
+                            <a href="javascript:void(0)" class="btn btn-booking iq-button" onclick="showPopup()">
+                                Đặt vé xem phim
+                            </a>
                         </div>
+                    <!-- Popup -->
+                    <div id="bookingPopup" class="popup-overlay">
+                        <div class="popup-content">
+                            <img src="{{ asset('images/phongchieu.png') }}" alt="Phòng chiếu" class="popup-image">
+                            <div class="popup-description">
+                                <p>- Là mô hình xem phim mà các cặp đôi hoặc nhóm bạn có thể cùng nhau xem phim ở trong phòng.</p>
+                                <p>- Ở đây có phục vụ ăn uống, phòng sạch sẽ, ấm cúng, sẽ đem đến cho bạn trải nghiệm xem phim thú vị hơn.</p>
+                            </div>
+                            <div class="popup-buttons">
+                                <a href="{{ route('booking', $movie->id) }}" class="btn btn-agree">Đồng ý</a>
+                                <button class="btn btn-cancel" onclick="closePopup()">Hủy</button>
+                            </div>
+                        </div>
+                    </div>
+                        
+                        
+                        
+                        <div class="text-primary title" style="padding: 5px; display: flex; align-items: center;">
+                            <x-imdb-rating :imdbRating="$movie->imdb_rating" style="margin-right: 5px;" />
+                            <p style="font-size: 16px; font-weight: bold; color:aliceblue; margin: 0;"> (IMDB)</p> 
+                        </div>
+                        
+                        
                        
 
                         <div class="text-primary title" style="padding: 5px">
@@ -95,20 +126,34 @@
                             </span>
                         </div>
                         @if ($movie->thuocphim == 'phimbo')
-                            <div class="text-primary title tapphim " style="padding: 5px">
-                                Tập phim mới cập nhật:
-                                <ul class="list-inline p-0 m-0 share-icons music-play-lists" style="padding: 10px">
-                                    @if ($episode)
-                                        @foreach ($episode as $key => $ep)
+                        <div class="text-primary title tapphim" style="padding: 5px">
+                            Tập phim mới cập nhật:
+                            <ul class="list-inline p-0 m-0 share-icons music-play-lists" style="padding: 10px">
+                                @if ($episode)
+                                    @foreach ($episode as $key => $ep)
+                                        @if ($movie->copyright == 1)
+                                            <!-- Hiển thị liên kết nếu copyright = 1 -->
                                             <a href="{{ url('xem-phim/' . $ep->movie->slug . '/tap-' . $ep->episode) }}">
-                                                <li><span class="text-primary title" style="font-size: 25px; "
-                                                        style="font-style: italic">{{ $ep->episode }}</span></li>
+                                                <li>
+                                                    <span class="text-primary title" style="font-size: 25px; font-style: italic;">
+                                                        {{ $ep->episode }}
+                                                    </span>
+                                                </li>
                                             </a>
-                                        @endforeach
-                                    @endif
-                                </ul>
-                            </div>
-                        @endif
+                                        @else
+                                            <!-- Hiển thị chỉ là chữ nếu copyright = 0 -->
+                                            <li>
+                                                <span class="text-primary title" style="font-size: 25px; font-style: italic;">
+                                                    {{ $ep->episode }}
+                                                </span>
+                                            </li>
+                                        @endif
+                                    @endforeach
+                                @endif
+                            </ul>
+                        </div>
+                    @endif
+                    
                         <h6 style="padding: 10px">NỘI DUNG PHIM:</h6>
                         <p style="padding: 10px"> {{ $movie->description }}</p>
                         {{-- trailer phim --}}
@@ -122,18 +167,43 @@
                                 </iframe>
                             </span>
                         </div>
-                        {{-- Bình luận phim --}}
-                        <div class="text-primary title" style="padding: 5px">
-                            Bình luận: <span class="text-body">
-                                @php
-                                    $current_url = Request::url();
-                                @endphp
-                                <div class="fb-comments-container" style="color: white;">
-                                    <div class="fb-comments" data-href="{{ $current_url }}" data-width="100%"
-                                        data-numposts="5"></div>
-                                </div>
-                            </span>
-                        </div>
+{{-- GHI BÌNH LUẬN --}}
+
+
+    <form id="commentForm" method="POST" action="{{ route('comments.store') }}">
+    <h3 class="form-title">Ghi Bình Luận</h3>
+        @csrf
+        <input type="hidden" name="movie_id" value="{{ $movie->id }}">
+        <div class="form-group">
+            <textarea name="content" class="form-control" rows="3" placeholder="Viết bình luận..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-danger mt-2">Gửi</button>
+    </form>
+<div class="comments-list mt-4">
+
+
+    <h3 class="comments-title">Bình Luận</h3>
+    <div class="comments-container">
+        @foreach ($comments as $comment)
+            <div class="comment-item">
+                <img 
+                    src="{{ $comment->customer->avatar ? asset('uploads/avatar/' . $comment->customer->avatar) : asset('images/user/user.jpg') }}" 
+                    alt="avatar" 
+                    class="comment-avatar">
+                <div class="comment-content">
+                    <div class="comment-author">{{ $comment->customer->name }}</div>
+                    <div class="comment-text">{{ $comment->content }}</div>
+                    <div class="comment-time">{{ $comment->updated_at->format('d/m/Y H:i') }}</div>
+                </div>
+            </div>
+        @endforeach
+    </div>
+</div>
+
+
+
+
+
 
 
 
@@ -141,27 +211,22 @@
                 </div>
             </div>
         </section>
+        @if ($movie->copyright == 1)
         <section class="container-fluid seasons">
             <div class="tab-content">
                 <div id="episodes" class="tab-pane fade active show" role="tabpanel">
                     <div class="block-space">
                         <div class="row">
-
                             @foreach ($movie->episode as $key => $ep)
                                 <div class="col-1-5 col-md-6 iq-mb-30">
-
                                     <div class="epi-box">
-
                                         <div class="epi-img position-relative">
-                                            <img src="{{ asset('uploads/movie/' . $movie->image) }}"
-                                                class="img-fluid img-zoom" alt="">
-
+                                            <img src="{{ asset('uploads/movie/' . $movie->image) }}" class="img-fluid img-zoom" alt="">
                                             <div class="episode-play-info">
                                                 <div class="episode-play">
                                                     <a href="{{ url('xem-phim/' . $ep->movie->slug . '/tap-' . $ep->episode) }}">
                                                         <i class="fas fa-play mr-1"></i>
                                                     </a>
-
                                                 </div>
                                             </div>
                                         </div>
@@ -171,25 +236,21 @@
                                                     <h6 class="text-white">{{ $movie->title }}</h6>
                                                     <span class="text-primary">{{ $movie->thoiluong }}</span>
                                                 </div>
-
-                                                <h6 class="epi-name text-white mb-0"> Tập {{ $ep->episode }}
-                                                </h6>
+                                                <h6 class="epi-name text-white mb-0">Tập {{ $ep->episode }}</h6>
                                             </a>
-
                                         </div>
-
                                     </div>
-
                                 </div>
                             @endforeach
-
                         </div>
                     </div>
                 </div>
-
             </div>
-
         </section>
+  
+
+    @endif
+    
         <section id="iq-tvthrillers" class="s-margin">
             <div class="container-fluid">
                 <div class="row">
@@ -235,6 +296,7 @@
                                                     </div>
                                                     <span class="text-white">{{ $hot->thoiluong }}</span>
                                                 </div>
+                                                <x-imdb-rating :imdbRating="$hot->imdb_rating" />
                                                 <div class="hover-buttons">
                                                     <a href="{{ route('movie', $hot->slug) }}">
                                                         @if(Session::get('customer_id'))
@@ -267,6 +329,52 @@
             </div>
         </section>
     </div>
+<script>
+    function showPopup() {
+    document.getElementById('bookingPopup').style.display = 'flex';
+}
+
+function closePopup() {
+    document.getElementById('bookingPopup').style.display = 'none';
+}
+
+</script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$.ajaxSetup({
+    headers: {
+        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+    }
+});
+
+$('#commentForm').on('submit', function (e) {
+    e.preventDefault();
+    const form = $(this);
+    const content = form.find('textarea[name="content"]').val().trim();
+
+    if (content === '') return;
+
+    $.ajax({
+        url: form.attr('action'),
+        method: 'POST',
+        data: form.serialize(),
+        success: function (response) {
+            if (response.success) {
+                $('.comments-list').prepend(response.html);
+                form[0].reset();
+            } else {
+                alert(response.message || 'Gửi thất bại.');
+            }
+        },
+        error: function () {
+            alert('Lỗi gửi bình luận. Vui lòng đăng nhập hoặc thử lại.');
+        }
+    });
+});
+</script>
+
+
+
 
     
         

@@ -84,18 +84,7 @@
             </div>
             
         </section>
-        <div class="movie-detail container-fluid">
-            <h4 class="main-title" style="color: rgb(255, 255, 255);">Bình luận</h4>
-            <div class="text-primary title" style="padding: 5px"><span class="text-body">
-                    @php
-                        $current_url = Request::url();
-                    @endphp
-                    <div class="fb-comments-container" style="color: white;">
-                        <div class="fb-comments" data-href="{{ $current_url }}" data-width="100%"
-                            data-numposts="5"></div>
-                    </div>
-                </span>
-            </div>
+    
         
         </div>
     </div>

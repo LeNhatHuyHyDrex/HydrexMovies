@@ -108,14 +108,15 @@ class MovieController extends Controller
             // Lấy điểm IMDb từ API
         $imdbRating = $this->getImdbRating($data['name_eng']);
         if ($imdbRating) {
-            $movie->imdb_rating = $imdbRating;  // Lưu điểm IMDb vào cơ sở dữ liệu
+            $movie->imdb_rating = $imdbRating; 
         }
+        $movie->copyright = $data['copyright'];
 
         // thêm nhiều thể loại phim
         foreach($data['genre'] as $key => $gen){
             $movie->genre_id = $gen[0];
         }
-        // $movie->genre_id = $data['genre_id'];
+
         //them hinh anh
         $get_image = $request->file('image');
 
@@ -202,7 +203,7 @@ class MovieController extends Controller
         if ($imdbRating) {
             $movie->imdb_rating = $imdbRating;  // Cập nhật điểm IMDb
         }
-        
+        $movie->copyright = $data['copyright'];
         //them hinh anh
         $get_image = $request->file('image');
 
@@ -241,21 +242,19 @@ public function destroy($id)
     // Lấy bộ phim và kiểm tra sự tồn tại
     $movie = Movie::findOrFail($id);  // Dùng findOrFail để chắc chắn bộ phim tồn tại
 
-    // Xóa ảnh nếu có
+ 
     if (file_exists('uploads/movie/'.$movie->image)) {
-        unlink('uploads/movie/'.$movie->image);  // Xóa ảnh
+        unlink('uploads/movie/'.$movie->image);  
     }
 
-    // Xóa các thể loại liên quan đến bộ phim
+   
     Movie_Genre::where('movie_id', $movie->id)->delete(); 
 
-    // Xóa tất cả các tập phim liên quan đến bộ phim
-    $movie->episodes()->delete();  // Hoặc dùng Episode::where('movie_id', $movie->id)->delete();
-
-    // Cuối cùng, xóa bộ phim
+   
+    $movie->episodes()->delete();  
     $movie->delete();  
 
-    // Trả về trang trước đó hoặc redirect đến trang danh sách bộ phim
+
     return redirect()->back();
 }
 
@@ -270,11 +269,11 @@ public function destroy($id)
 
         return view('pages.watch_trailer', compact('movie','category','genre','country'));
     }
-    // Hàm để gọi API và lấy điểm IMDb
-// Hàm để gọi API và lấy điểm IMDb
+
+
 private function getImdbRating($name_eng)
 {
-    $apiKey = 'b7fc8fb'; // Thay bằng API key của bạn
+    $apiKey = 'b7fc8fb'; 
     $url = "http://www.omdbapi.com/?t=" . urlencode($name_eng) . "&apikey=" . $apiKey;
     
     // Gửi request đến API
@@ -288,12 +287,12 @@ private function getImdbRating($name_eng)
             if ($rating['Source'] == 'Internet Movie Database') {
                 // Lấy phần điểm trước dấu "/"
                 $ratingValue = explode('/', $rating['Value'])[0];
-                return $ratingValue;  // Trả về chỉ điểm IMDb (ví dụ: 7.5)
+                return $ratingValue; 
             }
         }
     }
 
-    return null;  // Nếu không tìm thấy điểm IMDb, trả về null
+    return null;  
 }
 
    

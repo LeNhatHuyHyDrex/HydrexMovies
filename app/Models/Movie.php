@@ -34,5 +34,30 @@ class Movie extends Model
     {
         return $this->hasMany(Episode::class);
     }
+    public function tickets()
+{
+    return $this->hasMany(CustomerRoom::class);
+}
+public function customerRooms()
+{
+    return $this->hasMany(CustomerRoom::class, 'movie_id');
+}
+public function comments()
+{
+    return $this->hasMany(CustomerComment::class, 'movie_id');
+}
+public function calculatePositivePercentage()
+{
+    $totalComments = $this->comments->count();
+    $positiveComments = $this->comments->where('sentiment', 1)->count();
+
+    if ($totalComments > 0) {
+        return ($positiveComments / $totalComments) * 100;
+    }
+
+    return 0; 
+}
+
+
     
 }

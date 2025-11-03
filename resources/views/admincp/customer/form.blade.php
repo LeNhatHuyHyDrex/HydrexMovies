@@ -4,7 +4,9 @@
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-12">
-               
+                <div class="card" id="form-input">
+                    <div class="card-header">Danh sách khách hàng </div>
+                        <div class="card-body">
                 <table class="table" id="tablephim">
                     <thead>
                         <tr>
@@ -46,4 +48,6 @@
             </div>
         </div>
     </div>
+</div>
+</div>
 @endsection

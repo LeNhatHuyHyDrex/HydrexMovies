@@ -216,6 +216,7 @@
   .img_pMovie{
     height: 550px;
   }
+
 }
 /*  Samsungs7*/  
 @media (max-width:479px) {
@@ -385,13 +386,37 @@
 /* Ẩn phần tử trên các màn hình có chiều rộng nhỏ hơn 1024px (khoảng màn hình laptop 14 inch trở xuống) */
 @media (max-width: 1024px) {
   .parallax-window2 {
-      display: none; /* Ẩn toàn bộ section khi màn hình nhỏ */
+      display: none; 
+  }
+}
+@media (min-width: 1025px) {
+  .parallax-window2 {
+      display: block; 
   }
 }
 
-/* Đảm bảo hiển thị trên màn hình lớn (từ 1024px trở lên) */
-@media (min-width: 1025px) {
-  .parallax-window2 {
-      display: block; /* Hiển thị lại phần tử khi màn hình lớn */
+#iq-topten {
+  display: block; 
+}
+
+
+#iq-suggestede_2 {
+  display: none ; 
+}
+
+
+@media (max-width: 767px) {
+  /* Ẩn Section 2 */
+  #iq-topten {
+    display: none !important; 
   }
+
+  /* Hiển thị Section 3 (second #iq-suggestede) */
+  #iq-suggestede_2 {
+    display: block !important;  
+  }
+
+}
+.diem{
+  display: none !important;
 }

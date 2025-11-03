@@ -55,6 +55,7 @@
                                                     </div>
                                                     <span class="text-white">{{ $mov->thoiluong }}</span>
                                                 </div>
+                                                <x-imdb-rating :imdbRating="$mov->imdb_rating" />
                                                 <div class="hover-buttons">
                                                     @if(Session::get('customer_id'))
                                                     <a href="{{ route('movie',$mov->slug )}}">
@@ -127,6 +128,7 @@
                                                 </div>
                                                 <span class="text-white">{{ $hot->thoiluong }}</span>
                                             </div>
+                                            <x-imdb-rating :imdbRating="$hot->imdb_rating" />
                                             <div class="hover-buttons">
                                                 @if(Session::get('customer_id'))
                                                 <a href="{{ route('movie',$hot->slug )}}">
@@ -199,6 +201,7 @@
                                                 </div>
                                                 <span class="text-white">{{ $rec->thoiluong }}</span>
                                             </div>
+                                            <x-imdb-rating :imdbRating="$rec->imdb_rating" />
                                             <div class="hover-buttons">
                                                 @if(Session::get('customer_id'))
                                                 <a href="{{ route('movie',$rec->slug )}}">

@@ -18,6 +18,14 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Session;
+use App\Models\Room;
+use App\Models\RoomTime;
+use App\Models\CustomerRoom;
+use Illuminate\Support\Facades\Auth; // Thêm dòng này nếu cần
+use Illuminate\Support\Facades\Log; // Thêm dòng này
+use App\Models\CustomerComment;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 
 class IndexController extends Controller
 {
@@ -356,14 +364,9 @@ class IndexController extends Controller
     }
     public function customer_info(){
          // Lấy ID của khách hàng hiện tại
-        $customerId = auth()->id();
+         $customerId = Session::get('customer_id');
 
-        // Lấy các phim yêu thích
-        $favorite_movie = Movie::whereIn('id', function ($query) use ($customerId) {
-            $query->select('movie_id')
-                ->from('favorites')
-                ->where('customer_id', $customerId);
-        })->get();
+
 
         
          // phimhot - slider
@@ -376,9 +379,9 @@ class IndexController extends Controller
          $category = Category::orderBy('id','DESC')->where('status',1)->get();
          $genre = Genre::orderBy('id','DESC')->get();
          $country = Country::orderBy('id','DESC')->get();
- 
+         $tickets = CustomerRoom::where('customer_id', $customerId)->with(['movie', 'room'])->get();
         
-         return view('pages.customer_info', compact('category', 'genre', 'country',  'phimhot', 'phimhot_sidebar', 'phimhot_trailer','favorite_movie'));
+         return view('pages.customer_info', compact('category', 'genre', 'country',  'phimhot', 'phimhot_sidebar', 'phimhot_trailer','tickets'));
     }
     public function pricing_plan(){
          // phimhot - slider
@@ -398,33 +401,56 @@ class IndexController extends Controller
     }
     public function home(){
         // phimhot - slider
-        $phimhot = Movie::where('phim_hot',1)->where('status',1)->where('movie_recommend',0)->where('resolution', '!=', 2) ->orderby(DB::raw('RAND()'))-> take('5')->get();
+        $phimhot = Movie::where('phim_hot', 1)->where('status', 1)->where('movie_recommend', 0)->where('resolution', '!=', 2)
+            ->orderby(DB::raw('RAND()'))->take(5)->get();
+        
         // phim hot - sidebar
-        $phimhot_sidebar = Movie::where('phim_hot',1)->where('status',1)->where('movie_recommend',0)->orderBy('ngaycapnhat','DESC')-> take('5')->get();
+        $phimhot_sidebar = Movie::where('phim_hot', 1)->where('status', 1)->where('movie_recommend', 0)
+            ->orderBy('ngaycapnhat', 'DESC')->take(5)->get();
+        
         // phim hot - trailer
-        $phimhot_trailer = Movie::where('resolution',2)->where('status',1)->where('movie_recommend',0)->orderBy('ngaycapnhat','DESC')-> take('5')->get();
-        $movie_recommend = Movie::where('movie_recommend',1)->where('status',1)->orderBy('ngaycapnhat','DESC')-> take('5')->get();
-        $category = Category::orderBy('id','DESC')->where('status',1)->get();
-        $genre = Genre::orderBy('id','DESC')->get();
-        $country = Country::orderBy('id','DESC')->get();
-
+        $phimhot_trailer = Movie::where('resolution', 2)->where('status', 1)->where('movie_recommend', 0)
+            ->orderBy('ngaycapnhat', 'DESC')->take(5)->get();
+        
+        // phim recommend
+        $movie_recommend = Movie::where('movie_recommend', 1)->where('status', 1)->orderBy('ngaycapnhat', 'DESC')->take(5)->get();
+        
+        // category, genre, country
+        $category = Category::orderBy('id', 'DESC')->where('status', 1)->get();
+        $genre = Genre::orderBy('id', 'DESC')->get();
+        $country = Country::orderBy('id', 'DESC')->get();
+    
+        // category home
         $category_home = Category::with(['movie' => function ($query) {
             $query->where('movie_recommend', 0);
         }])
-        ->where('status', 1)
-        ->orderBy('id', 'ASC')
-        ->get();
+            ->where('status', 1)
+            ->orderBy('id', 'ASC')
+            ->get();
+        
+        // imdb top 10
         $imdb = Movie::select('id', 'imdb_rating')->get(); 
-        $top_imdb = Movie::orderBy('imdb_rating', 'desc')->where('movie_recommend',0)->limit(10)->get();
+        $top_imdb = Movie::orderBy('imdb_rating', 'desc')->where('movie_recommend', 0)->limit(10)->get();
+    
+        // phim hot random
         $phim_hot_random = Movie::where('phim_hot', 1)
-        ->where('status', 1)
-        ->where('movie_recommend', 0) 
-        ->orderBy(DB::raw('RAND()'))
-        ->take(1)
-        ->get();
-        return view('pages.home', compact('category', 'genre', 'country', 'category_home', 'phimhot', 'phimhot_sidebar', 'phimhot_trailer','movie_recommend','imdb','top_imdb','phim_hot_random'));
+            ->where('status', 1)
+            ->where('movie_recommend', 0)
+            ->orderBy(DB::raw('RAND()'))
+            ->take(1)
+            ->get();
+        
+        // Lọc top 10 phim theo điểm positive, ưu tiên thời gian cập nhật gần nhất nếu bằng nhau
+        $top_positive_movies = Movie::orderByDesc('positive') // Sắp xếp theo điểm positive cao nhất
+            ->orderByDesc('ngaycapnhat') // Nếu điểm bằng nhau thì sắp xếp theo ngày cập nhật gần nhất
+            ->take(10)
+            ->get();
+    
+        return view('pages.home', compact('category', 'genre', 'country', 'category_home', 'phimhot', 'phimhot_sidebar', 'phimhot_trailer', 'movie_recommend', 'imdb', 'top_imdb', 'phim_hot_random', 'top_positive_movies'));
     }
+    
     public function category($slug){
+        
         $phimhot_trailer = Movie::where('resolution',2)->where('status',1)->orderBy('ngaycapnhat','DESC')-> take('3')->get();
         $phimhot_sidebar = Movie::where('phim_hot',1)->where('status',1)->where('movie_recommend',0)->orderBy('ngaycapnhat','DESC')-> take('5')->get();
        
@@ -514,44 +540,88 @@ class IndexController extends Controller
         $imdb = Movie::select('id', 'imdb_rating')->get();
         return view('pages.country', compact('category', 'genre', 'country', 'country_slug', 'movie', 'phimhot_sidebar','phimhot','movie_recommend','phimhot_trailer','imdb'));
     }
-    public function movie($slug){
-
-        $phimhot_sidebar = Movie::where('phim_hot',1)->where('status',1)->where('movie_recommend',0)->orderBy('ngaycapnhat','DESC')-> take('5')->get();
-        $phimhot_trailer = Movie::where('resolution',2)->where('status',1)->orderBy('ngaycapnhat','DESC')-> take('3')->get();
-        $category = Category::orderBy('id','DESC')->get();
-        $genre = Genre::orderBy('id','DESC')->get();
-        $country = Country::orderBy('id','DESC')->get();
+    public function movie($slug)
+    {
+        // Lấy phim theo slug
         $movie = Movie::with('category','genre','country')->where('slug',$slug)->where('status',1)->first(); 
-        $episode_tapdau = Episode::with('movie')->where('movie_id',$movie->id)->orderBy('episode','ASC')->take(1)->first();
+        // Sidebar
+        $phimhot_sidebar = Movie::where('phim_hot', 1)
+            ->where('status', 1)
+            ->where('movie_recommend', 0)
+            ->orderBy('ngaycapnhat', 'DESC')
+            ->take(5)
+            ->get();
+    
+        $phimhot_trailer = Movie::where('resolution', 2)
+            ->where('status', 1)
+            ->orderBy('ngaycapnhat', 'DESC')
+            ->take(3)
+            ->get();
+    
+        // Danh mục
+        $category = Category::orderBy('id', 'DESC')->get();
+        $genre = Genre::orderBy('id', 'DESC')->get();
+        $country = Country::orderBy('id', 'DESC')->get();
+    
+        // Tập đầu tiên
+        $episode_tapdau = Episode::with('movie')
+            ->where('movie_id', $movie->id)
+            ->orderBy('episode', 'ASC')
+            ->take(1)
+            ->first();
+    
+        // Tập mới nhất
+        $episode = Episode::with('movie')
+            ->where('movie_id', $movie->id)
+            ->orderBy('updated_at', 'DESC')
+            ->take(4)
+            ->get();
+    
+        // Số tập hiện có
+        $episode_current_list_count = Episode::where('movie_id', $movie->id)->count();
+    
+        // IMDb
         $imdb = Movie::select('id', 'imdb_rating')->get();
-       // Khởi tạo biến $many_genre là mảng rỗng mặc định
+    
+        // Phim liên quan theo thể loại
         $many_genre = [];
-
-        // Kiểm tra nếu phim có thể loại
         if ($movie->genre) {
-            // Lấy các movie_id của phim thuộc thể loại này từ bảng Movie_Genre
             $movie_genre = Movie_Genre::where('genre_id', $movie->genre->id)->get();
-            $many_genre = $movie_genre->pluck('movie_id')->toArray(); // Lấy mảng movie_id
+            $many_genre = $movie_genre->pluck('movie_id')->toArray();
         }
-
-    // Lọc các phim liên quan (cùng thể loại và danh mục)
+    
         $related = Movie::with('category', 'genre', 'country', 'movie_genre')
-                        ->where('movie_recommend', 0)
-                        ->where('status', 1)
-                        ->where('category_id', $movie->category->id) // Lọc theo danh mục
-                        ->whereIn('id', $many_genre) // Lọc theo thể loại
-                        ->whereNotIn('slug', [$slug]) // Loại bỏ phim hiện tại
-                        ->orderBy(DB::raw('RAND()')) // Sắp xếp ngẫu nhiên
-                        ->get();
-
-        // Lấy ra ô tập gần nhất
-        $episode = Episode::with('movie')->where('movie_id',$movie->id)->orderBy('episode','DESC')->take(4)->get();
-        // lấy tổng tập phim đã thêm
-        $episode_current_list = Episode::with('movie')->where('movie_id',$movie->id)->get();
-        $episode_current_list_count = $episode_current_list->count();
-        return view('pages.movie',compact('category', 'genre', 'country', 'movie', 'related', 'phimhot_sidebar', 'episode'
-        , 'episode_tapdau', 'episode_current_list_count','phimhot_trailer','imdb'));
+            ->where('movie_recommend', 0)
+            ->where('status', 1)
+            ->where('category_id', $movie->category->id)
+            ->whereIn('id', $many_genre)
+            ->whereNotIn('slug', [$slug])
+            ->inRandomOrder()
+            ->get();
+    
+        // Bình luận phim
+        $comments = CustomerComment::where('movie_id', $movie->id)
+            ->with('customer')
+            ->latest()
+            ->get();
+    
+        // Trả về view
+        return view('pages.movie', compact(
+            'category',
+            'genre',
+            'country',
+            'movie',
+            'related',
+            'phimhot_sidebar',
+            'episode',
+            'episode_tapdau',
+            'episode_current_list_count',
+            'phimhot_trailer',
+            'imdb',
+            'comments'
+        ));
     }
+    
     public function watch($slug,$tap){
         
         
@@ -582,5 +652,178 @@ class IndexController extends Controller
         $movie = Movie::where('slug', $slug)->first();
         return view('watch_trailer', compact('movie'));
     }
+    public function showMovieBookingForm(Request $request, $id)
+    {
+        $movie = Movie::with('movie_genre', 'category', 'country')->find($id);
+        if (!$movie) {
+            return redirect()->route('home')->with('error', 'Movie not found.');
+        }
+            // Lấy danh sách các khung giờ đã được đặt cho bộ phim, phòng, ngày cụ thể
+        $bookedSlots = CustomerRoom::where('movie_id', $id)
+        ->where('date_to_watch', $request->date_to_watch)  // Điều chỉnh ngày nếu cần
+        ->where('room_id', $request->room_id)  // Điều chỉnh phòng nếu cần
+        ->pluck('time_slots')
+        ->flatten()
+        ->toArray();
+        $rooms = Room::all();
+        $availableDates = collect();
+        
+      
+        for ($i = 1; $i <= 5; $i++) {
+            $availableDates->push(now()->addDays($i)->toDateString());
+        }
+
+        $category = collect([$movie->category]);
+        $genre = $movie->movie_genre;
+        $country = collect([$movie->country]);
+    
+        return view('pages.datve', compact('movie', 'rooms','bookedSlots', 'availableDates', 'category', 'genre', 'country'));
+    }
+    
+
+    public function storeMovieBooking(Request $request, $id)
+    {
+        Log::info('storeMovieBooking called', ['request' => $request->all(), 'movie_id' => $id]);
+    
+        // Xác thực dữ liệu đầu vào
+        $validated = $request->validate([
+            'date_to_watch' => 'required|date|after:today',
+            'room_id' => 'required|exists:rooms,id',
+            'time_slots' => 'required|array|min:1',
+            'time_slots.*' => 'string',
+        ], [
+            'date_to_watch.after' => 'Ngày xem phim phải là ngày trong tương lai.',
+            'time_slots.min' => 'Bạn phải chọn ít nhất một khung giờ.',
+        ]);
+    
+        Log::info('Validated data', ['validated' => $validated]);
+    
+        // Lấy ID khách hàng từ session
+        $customer_id = Session::get('customer_id');
+        if (!$customer_id) {
+            return redirect()->back()->withErrors(['error' => 'Không tìm thấy thông tin khách hàng.']);
+        }
+    
+        Log::info('Customer ID from session', ['customer_id' => $customer_id]);
+    
+        // Lấy số dư khách hàng từ session
+        $customer_balance = Session::get('customer_balance');
+        if (!$customer_balance) {
+            return redirect()->back()->withErrors(['error' => 'Không tìm thấy số dư của bạn.']);
+        }
+    
+        Log::info('Số dư khách hàng:', ['balance' => $customer_balance]);
+    
+        // Lấy giá phòng từ cơ sở dữ liệu
+        $room = Room::findOrFail($validated['room_id']);
+        $pricePerSlot = $room->price_room; // Giá của phòng được lưu trong trường price_room
+    
+        Log::info('Giá phòng:', ['price_per_slot' => $pricePerSlot]);
+    
+        // Tính tổng tiền dựa trên giá phòng và số lượng khung giờ
+        $totalPrice = count($validated['time_slots']) * $pricePerSlot;
+    
+        Log::info('Tổng tiền:', ['total_price' => $totalPrice]);
+    
+        // Kiểm tra nếu số dư không đủ
+        if ($customer_balance < $totalPrice) {
+            return redirect()->route('pricing-plan')->withErrors(['error' => 'Số dư không đủ, vui lòng nạp thêm.']);
+        }
+    
+        // Kiểm tra trùng lặp khung giờ
+        foreach ($validated['time_slots'] as $timeSlot) {
+            $existingBooking = CustomerRoom::where('date_to_watch', $validated['date_to_watch'])
+                ->where('room_id', $validated['room_id'])
+                ->whereJsonContains('time_slots', $timeSlot)
+                ->first();
+    
+            if ($existingBooking) {
+                return redirect()->back()->withErrors(['error' => "Khung giờ {$timeSlot} đã được đặt cho ngày {$validated['date_to_watch']} và phòng {$validated['room_id']}"]);
+            }
+        }
+    
+        DB::beginTransaction();
+    
+        try {
+            // Trừ tiền từ số dư của khách hàng
+            $new_balance = $customer_balance - $totalPrice;
+            DB::table('customer_balance')->where('id', $customer_id)->update(['balance' => $new_balance]);
+    
+            // Cập nhật lại số dư trong session
+            Session::put('customer_balance', $new_balance);
+    
+            Log::info('Số dư sau khi trừ:', ['updated_balance' => $new_balance]);
+    
+            // Lưu thông tin đặt vé
+            $bookingData = [
+                'customer_id' => $customer_id,
+                'movie_id' => $id,
+                'room_id' => $validated['room_id'],
+                'date_booked' => now(),
+                'date_to_watch' => $validated['date_to_watch'],
+                'time_slots' => json_encode($validated['time_slots']),
+                'price' => $totalPrice,
+            ];
+    
+            Log::info('Dữ liệu trước khi lưu vào customer_rooms:', $bookingData);
+    
+            CustomerRoom::create($bookingData);
+    
+            DB::commit();
+    
+            Log::info('Đặt vé thành công:', ['customer_id' => $customer_id, 'movie_id' => $id]);
+    
+            session()->flash('message', 'Đặt vé thành công! Số tiền đã trừ: ' . number_format($totalPrice, 0, ',', '.') . ' đ');
+            return redirect()->route('datve.show', $id);
+        } catch (\Exception $e) {
+            DB::rollBack();
+    
+            Log::error('Lỗi trong quá trình đặt vé:', ['error' => $e->getMessage()]);
+    
+            return redirect()->back()->withErrors(['error' => 'Đã xảy ra lỗi trong quá trình đặt vé. Vui lòng thử lại.']);
+        }
+    }
+    
+
+    public function updateAvatar(Request $request)
+    {
+      
+        $request->validate([
+            'avatar' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+    
+        $customerId = Session::get('customer_id');
+        $customer = Customers::find($customerId);
+    
+        if (!$customer) {
+            return back()->with('error', 'Không tìm thấy người dùng.');
+        }
+    
+        // Xóa ảnh cũ nếu có (và không phải mặc định)
+        if (!empty($customer->avatar) && $customer->avatar !== 'user.jpg') {
+            $oldAvatarPath = public_path('uploads/avatar/' . $customer->avatar);
+            if (File::exists($oldAvatarPath)) {
+                File::delete($oldAvatarPath);
+            }
+        }
+    
+        // Upload ảnh mới
+        $file = $request->file('avatar');
+        $filename = rand(1000, 9999) . '_' . Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME));
+        $extension = $file->getClientOriginalExtension();
+        $fullName = $filename . '.' . $extension;
+        $file->move(public_path('uploads/avatar'), $fullName);
+    
+        // Lưu vào DB
+        $customer->avatar = $fullName;
+        $customer->save();
+    
+        // Cập nhật session
+        Session::put('customer_avatar', 'uploads/avatar/' . $fullName);
+    
+        return back()->with('success', 'Cập nhật ảnh đại diện thành công.');
+    }
+    
+    
 
 }

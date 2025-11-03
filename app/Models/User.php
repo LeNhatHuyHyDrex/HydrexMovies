@@ -62,4 +62,11 @@ class User extends Authenticatable
     logger("Không tìm thấy khách hàng khớp");
     return false;
 }
+
+public function customerBalance()
+{
+    return $this->hasOne(CustomerBalance::class, 'customer_id', 'id');
+}
+
+
 }

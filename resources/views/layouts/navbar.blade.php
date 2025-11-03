@@ -55,6 +55,16 @@ html.loaded {
         <li class="nav-item">
           <a class="nav-link" href="{{route('notification.index')}}">Thông báo</a>
         </li>
+        <!-- New Links for Forms -->
+        <li class="nav-item">
+          <a class="nav-link" href="{{route('rooms.create')}}">Thêm phòng</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{route('tickets.index')}}">Vé đã đặt</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{route('comment.index')}}">Bình luận</a>
+        </li>
       </ul>
     </div>
     <div class="theme-toggle">
@@ -68,6 +78,7 @@ html.loaded {
       </div>
    </div>
 </nav>
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
     const themeSwitch = document.getElementById("theme-switch");

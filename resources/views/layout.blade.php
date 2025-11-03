@@ -8,6 +8,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+
     <title>HyDrex Movies</title>
     <!-- Favicon -->
     <link rel="shortcut icon" href="{{ asset('images/movie_favicon.ico') }}" />
@@ -18,7 +20,7 @@
     <!-- Style -->
     <link rel="stylesheet" href="{{ asset('css/style.css?v=1.0.5') }}" />
     <!-- Responsive -->
-    <link rel="stylesheet" href="{{ asset('css/responsive.css?v=1.0.4') }}" />
+    <link rel="stylesheet" href="{{ asset('css/responsive.css?v=1.0.5') }}" />
     <!-- Font Awesome -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" />
     <style>
@@ -101,18 +103,25 @@
                                         <li class="menu-item">
                                             <a href="#">DANH MỤC</a>
                                             <ul class="sub-menu">
-                                                @foreach ($category->sortBy(function($cate) {
-                                                    // Nếu position là null thì sẽ gán giá trị 0, sau đó sắp xếp theo thứ tự
-                                                    return $cate->position ?? 0;
-                                                }) as $cate)
+                                                @if ($category && $category->isNotEmpty())
+                                                    @foreach ($category->sortBy(function($cate) {
+                                                        // Nếu position là null thì sẽ gán giá trị 0, sau đó sắp xếp theo thứ tự
+                                                        return $cate->position ?? 0;
+                                                    }) as $cate)
+                                                        <li class="menu-item">
+                                                            <a title="{{ $cate->title }}" href="{{ route('category', $cate->slug) }}">
+                                                                {{ $cate->title }}
+                                                            </a>
+                                                        </li>
+                                                    @endforeach
+                                                @else
                                                     <li class="menu-item">
-                                                        <a title="{{ $cate->title }}" href="{{ route('category', $cate->slug) }}">
-                                                            {{ $cate->title }}
-                                                        </a>
+                                                        <span>Không có danh mục</span>
                                                     </li>
-                                                @endforeach
+                                                @endif
                                             </ul>
                                         </li>
+                                        
                                         
 
 
@@ -216,8 +225,29 @@
                                         <a href="#"
                                             class="iq-user-dropdown search-toggle p-0 d-flex align-items-center"
                                             data-toggle="search-toggle">
-                                            <img src="{{ asset('images/user/user.jpg') }}"
-                                                class="img-fluid avatar-40 rounded-circle" alt="user">
+
+@php
+    $customer = null;
+    $customer_id = session('customer_id');
+
+    if ($customer_id) {
+        $customer = \App\Models\Customers::find($customer_id);
+    }
+@endphp
+
+
+@if ($customer && $customer->avatar)
+    <img src="{{ asset('uploads/avatar/' . $customer->avatar) }}" class="img-fluid avatar-40 rounded-circle" alt="user">
+
+@else
+    <img src="{{ asset('images/user/user.jpg') }}" class="img-fluid avatar-40 rounded-circle" alt="user">
+
+@endif
+
+
+
+
+
                                         </a>
                                         <div class="iq-sub-dropdown iq-user-dropdown">
                                             <div class="iq-card shadow-none m-0">
@@ -279,16 +309,7 @@
                                                                 </div>
                                                             </div>
                                                         </a>
-                                                        <a href="https://hydrex.id.vn/login" class="iq-sub-card setting-dropdown">
-                                                            <div class="media align-items-center">
-                                                                <div class="right-icon">
-                                                                    <i class="fa fa-cog text-primary"></i>
-                                                                </div>
-                                                                <div class="media-body ml-3">
-                                                                    <h6 class="my-0">Quản lý</h6>
-                                                                </div>
-                                                            </div>
-                                                        </a>
+                                                        
                                                         <a href="{{route('logout-customer')}}" class="iq-sub-card setting-dropdown">
                                                             <div class="media align-items-center">
                                                                 <div class="right-icon">
@@ -505,7 +526,7 @@
                         
                         <div class="widget text-left" style="padding-left: 20px;">
                             <div class="textwidget">
-                                <p><small>Web Hydrex Movies, tổng hợp phim hay mới nhất, với giao diện đẹp, hấp dẫn người xem, phụ vụ nhiệt tình, cập nhập phim theo theo yêu cầu, trang web được tạo bởi Lê Nhật Huy-(Hydrex)</small></p>
+                                <p><small>Web Hydrex Movies, tổng hợp phim hay mới nhất, với giao diện đẹp, hấp dẫn người xem, phụ vụ nhiệt tình, cập nhập phim theo theo yêu cầu.</small></p>
                             </div>
                         </div>
                         

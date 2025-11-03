@@ -6,7 +6,9 @@ use Illuminate\Http\Request;
 use App\Models\Customers;
 use Carbon\Carbon;
 use App\Models\CustomerBalance;
-
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 class CustomerController extends Controller
 {
     public function __construct()
@@ -120,4 +122,6 @@ class CustomerController extends Controller
     {
         //
     }
+    
+
 }

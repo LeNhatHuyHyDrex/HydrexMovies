@@ -63,48 +63,50 @@
                         {!! Form::close() !!}
                     </div>
                 </div>
-                
-                <table class="table" id="tablephim">
-                    <thead>
-                        <tr>
-                            <th scope="col">#</th>
-                            <th scope="col">Title</th>
-                            <th scope="col">Description</th>
-                            <th scope="col">Price</th>
-                            <th scope="col">Active</th>
-                            <th scope="col">Date</th>
-                            <th scope="col">Manage</th>
-                        </tr>
-                    </thead>
-                    <tbody class="order_position">
-                        @foreach ($list as $key => $package)
-                            <tr id="{{$package->id}}">
-                                <th scope="row">{{ $key }}</th>
-                                <td>{{ $package->title }}</td>
-                                <td>{{ $package->description }}</td>
-                                <td>{{ number_format($package->price,0,',','.') }}đ</td>
-                                <td>
-                                    @if ($package->status)
-                                        Hiển thị
-                                    @else
-                                        Không hiển thị
-                                    @endif
-                                </td>
-                                <td>{{ $package->date_package }}</td>
-                                <td>
-                                    {!! Form::open([
-                                        'method' => 'DELETE',
-                                        'route' => ['customer_package.destroy', $package->id],
-                                        'onsubmit' => 'return confirm("Bạn có muốn xóa ?")',
-                                    ]) !!}
-                                    {!! Form::submit('Xóa', ['class' => 'btn btn-danger']) !!}
-                                    {!! Form::close() !!}
-                                    <a href="{{ route('customer_package.edit', $package->id) }}" class="btn btn-warning">Sửa</a>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table> 
+                <div class="card" id="form-input">
+                    <div class="card-header">Danh sách gói phim </div>
+                        <div class="card-body">
+                                <table class="table" id="tablephim">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">#</th>
+                                            <th scope="col">Title</th>
+                                            <th scope="col">Description</th>
+                                            <th scope="col">Price</th>
+                                            <th scope="col">Active</th>
+                                            <th scope="col">Date</th>
+                                            <th scope="col">Manage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="order_position">
+                                        @foreach ($list as $key => $package)
+                                            <tr id="{{$package->id}}">
+                                                <th scope="row">{{ $key }}</th>
+                                                <td>{{ $package->title }}</td>
+                                                <td>{{ $package->description }}</td>
+                                                <td>{{ number_format($package->price,0,',','.') }}đ</td>
+                                                <td>
+                                                    @if ($package->status)
+                                                        Hiển thị
+                                                    @else
+                                                        Không hiển thị
+                                                    @endif
+                                                </td>
+                                                <td>{{ $package->date_package }}</td>
+                                                <td>
+                                                    {!! Form::open([
+                                                        'method' => 'DELETE',
+                                                        'route' => ['customer_package.destroy', $package->id],
+                                                        'onsubmit' => 'return confirm("Bạn có muốn xóa ?")',
+                                                    ]) !!}
+                                                    {!! Form::submit('Xóa', ['class' => 'btn btn-danger']) !!}
+                                                    {!! Form::close() !!}
+                                                    <a href="{{ route('customer_package.edit', $package->id) }}" class="btn btn-warning">Sửa</a>
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table> 
             </div>
         </div>
     </div>

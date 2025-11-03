@@ -12,6 +12,10 @@ use App\Http\Controllers\EpisodeController;
 use App\Http\Controllers\CustomerPackageController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\bookingController;
+use App\Http\Controllers\RoomController;
+use App\Http\Controllers\TicketController;
+use App\Http\Controllers\CommentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -81,6 +85,34 @@ Route::get('/add-customer', [IndexController::class, 'add_customer'])->name('sig
 // Route::get('/add-customer', [IndexController::class, 'add_customer'])->name('sign-up');
 Route::resource('/notification', NotificationController::class);
 
+// Route để hiển thị form đặt vé
+Route::get('/datve/{id}', [IndexController::class, 'showMovieBookingForm'])->name('booking');
+
+// Route để lưu thông tin đặt vé
+Route::post('/datve/{id}', [IndexController::class, 'storeMovieBooking'])->name('datve.store');
+
+  
+Route::post('/update-avatar', [IndexController::class, 'updateAvatar'])->name('update.avatar');
+Route::post('/comments', [CommentController::class, 'store'])->name('comments.store');
+Route::delete('/comments/{id}', [CommentController::class, 'destroy'])->name('comments.destroy');
+Route::get('/comments', [CommentController::class, 'index'])->name('comment.index');
+// Route xóa bình luận
+Route::delete('/comment/{id}', [CommentController::class, 'destroy'])->name('comment.destroy');
+
+// Ticket routes
+Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
+Route::get('/tickets/show/{id}', [TicketController::class, 'show'])->name('tickets.show');
+Route::delete('/tickets/destroy/{id}', [TicketController::class, 'destroy'])->name('tickets.destroy');
+
+
+// Room routes
+Route::get('/rooms/create', [RoomController::class, 'create'])->name('rooms.create');
+Route::post('/rooms/store', [RoomController::class, 'store'])->name('rooms.store');
+Route::put('/rooms/update/{id}', [RoomController::class, 'update'])->name('rooms.update');
+
+Route::delete('/rooms/destroy/{id}', [RoomController::class, 'destroy'])->name('rooms.destroy');
+Route::get('/rooms/{id}/edit', [RoomController::class, 'edit'])->name('rooms.edit');
+
 
 
 //Bảo mật trang admin
@@ -120,11 +152,13 @@ Route::group(['middleware' => 'auth'], function () {
     Route::post('/customer/store', [CustomerController::class, 'store'])->name('customer.store');
     Route::put('/customer/update/{id}', [CustomerController::class, 'update'])->name('customer.update');
 
+
+
     
     // Notification routes
     Route::resource('/notification', NotificationController::class);
 
 
+    
 
-  
 });

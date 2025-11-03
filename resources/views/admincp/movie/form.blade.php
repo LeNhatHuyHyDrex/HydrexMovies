@@ -193,13 +193,20 @@
                             {!! Form::label('Image', 'Image', []) !!}
                             {!! Form::file('image', ['class' => 'form-control-file', 'id' => 'image-file']) !!}
                         
-                            <!-- Tạo một input không thể chỉnh sửa để chứa tên file ảnh -->
+                         
                             {!! Form::text('image_name', isset($movie) ? 'Tên ảnh: ' . $movie->image : '(Không cần điền) Tên ảnh: ', ['class' => 'form-control', 'id' => 'slug_tenimg', 'readonly' => 'readonly', 'placeholder' => 'Chọn ảnh']) !!}
                         
                             @if(isset($movie))
                                 <img width="30%" src="{{asset('uploads/movie/'.$movie->image)}}">
                             @endif
                         </div>
+                        <div class="form-group">
+                            {!! Form::label('copyright', 'Copyright', []) !!}
+                            {!! Form::select('copyright', ['1' => 'Có bản quyền', '0' => 'Không có bản quyền'], isset($movie) ? $movie->copyright : '', [
+                                'class' => 'form-control', 'id' => 'slug'
+                            ]) !!}
+                        </div>
+                        
                         
                         
                         

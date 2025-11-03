@@ -7,7 +7,7 @@
                 <div class="card" id="form-input">
                     <div class="card-header">Quản lý danh mục</div>
 
-                    <div class="card-body">
+                     <div class="card-body">
                         @if (session('status'))
                             <div class="alert alert-success" role="alert">
                                 {{ session('status') }}
@@ -62,7 +62,10 @@
                         {!! Form::close() !!}
                     </div>
                 </div>
-                <table class="table" id="tablephim">
+                <div class="card" id="form-input">
+                    <div class="card-header">Danh sách danh mục </div>
+                        <div class="card-body">
+                     <table class="table" id="tablephim">
                     <thead>
                         <tr>
                             <th scope="col">#</th>
@@ -104,4 +107,6 @@
             </div>
         </div>
     </div>
+</div>
+</div>
 @endsection
